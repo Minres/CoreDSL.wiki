@@ -17,3 +17,4 @@ Cast:
 - `(unsigned)` makes unsigned data type without changing size
 - casting a signed type to an unsigned type with different size converts first to unsigned and then changes size
 - casting an unsigned type to a signed type with different size converts first to signed and then changes size
+   -JO: This would not preserve values when up-casting, e.g. `unsigned<4> fifteen = 0xF; signed<8> minus_eight = fifteen;`
