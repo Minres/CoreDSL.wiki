@@ -1,6 +1,3 @@
-Rules to achieve:
-* never loose precision
-
 Declaration:
 - `char` === `signed char` === `signed<8>`
 - `short` === `signed short` === `signed<16>`
@@ -15,7 +12,8 @@ Declaration:
 - `unsigned`/`signed` without size specification is not allowed
 
 Cast:
+- never loose precision in implicit casts
 - `(signed)` makes signed data type without changing size
 - `(unsigned)` makes unsigned data type without changing size
-- casting a singed type to an unsigned type with different size converts first to unsigned and then changes size
-- casting an unsinged type to a signed type with different size converts first to signed and then changes size
+- casting a signed type to an unsigned type with different size converts first to unsigned and then changes size
+- casting an unsigned type to a signed type with different size converts first to signed and then changes size
