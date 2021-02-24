@@ -46,6 +46,7 @@ The semantics of the `provides`- and `extends`-clauses are defined in detail in 
 The `architectural_state` section may contain a subset of declarations and assignments that carry a special meaning for the modelled ISA.
 
 ### Implementation parameters
+
 Simple variable declarations yields *implementation parameters*.
 They may be initialised at the declaration site, or assigned in another `architectural_state` section.
 A numerical value must be uniquely determinable for each core definition, after considering all instruction sets listed in the `provides` clause, and the core definition's own architectural state definitions.
@@ -53,7 +54,25 @@ See [Scoping](https://github.com/Minres/CoreDSL/wiki/Scoping) for details.
 ```
 ArchStateItem ::= TypeSpecifier? ID ('=' ConstantExpression)? ';'
 ```
+**Example**
+```
+unsigned int REG_LEN = 32;
+```
 
+### Registers
+
+A variable declaration with the `register` keyword defines a single, architectural *register*.
+If an array-like dimension specification is present, a *register file* is declared.
+The dimension must be a constant expression comprised exclusively of literals and implementation parameters.
+Optional [attributes](https://github.com/Minres/CoreDSL/wiki/Attributes) can impose further constraints on the register(s). 
+```
+ArchStateItem ::= 'register' TypeSpecifier ID ('[' ConstantExpression ']')? Attribute* ';'
+```
+**Examples**
+```
+register unsigned int PC [[is_pc]]; // RISC-V: program counter
+register unsigned int X[REG_LEN];   // RISC-V: general-purpose register file
+```
 
 ## Functions
 
