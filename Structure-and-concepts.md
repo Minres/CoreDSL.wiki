@@ -134,11 +134,11 @@ EncodingField ::= (ID '[' IntegerConstant ':' IntegerConstant ']') | IntegerCons
 We distinguish named fields and patterns.
 Named fields comprise an identifier and a bit range, and can be thought of as parameters to the instruction.
 Patterns are integer constants intended to be matched in an instruction decode stage (or similar).
-Named fields can occur multiple times in the encoding (with different bit ranges), to denote that the value is encoding using non-consecutive bits in the instruction word.
+Named fields can occur multiple times in the encoding (with different bit ranges), to denote that the value is encoded using non-consecutive bits in the instruction word.
 
 **Example**
 ```
-SW { encoding: offset[11:4] :: src[4:0] :: base[4:0] :: 0b010 :: offset[4:0] :: 0b0100011; ...
+SW { encoding: offset[11:5] :: src[4:0] :: base[4:0] :: 0b010 :: offset[4:0] :: 0b0100011; ...
 ```
 TODO: Treating the pattern fields as integers may discard (important!) leading zeros from the "concatenation".
 
