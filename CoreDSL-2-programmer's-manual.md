@@ -1,6 +1,5 @@
-# CoreDSL 2 programmer's manual
 
-## Introduction
+# Introduction
 
 CoreDSL 2 is a domain-specific language to model processor cores at the level of their *instruction set architecture* (ISA).
 Its use cases include the generation of ISA-specific artefacts for compilers, instruction set simulators (ISS) and other validation purposes, as well as the the user-friendly specification of custom ISA extensions (ISAX) in conjunction with a high-level synthesis (HLS) tool.
@@ -14,14 +13,14 @@ Note that we consider supporting the generation of a *complete* core implementat
 
 [Concurrency](https://github.com/Minres/CoreDSL/wiki/Introduction:-Concurrency)
 
-## Language specification
+# Language specification
 
 **This document is an early draft.**
 The current specification of the C language shall provide fall-back rules for any aspect not yet discussed here.
 
 [Structure and concepts](https://github.com/Minres/CoreDSL/wiki/Structure-and-concepts)
 
-## Examples
+# Examples
 
 **RISC-V**:
 [Base](https://github.com/Minres/RISCV_ISA_CoreDSL/blob/feature/core_dsl_2.0/RISCVBase.core_desc)
