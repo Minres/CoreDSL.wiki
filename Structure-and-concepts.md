@@ -103,10 +103,10 @@ unsigned int &mvendorid = CSR[0xF11];
 
 ## Functions
 
-The `functions` section contains *function* declarations and definitions following the normal C syntax.
+The `functions` section contains *function* declarations and definitions following the usual C syntax.
 ```
 Function ::= 'extern'? TypeSpecifier ID '(' ParameterList ')' ';'
-          | TypeSpecifier ID '(' ParameterList ')' CompoundStatement
+          |  TypeSpecifier ID '(' ParameterList ')' CompoundStatement
  
 ```
 The `extern` keyword marks a declaration as a *black box*.
