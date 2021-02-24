@@ -72,8 +72,8 @@ ArchStateItem ::= 'register' TypeSpecifier ID ('[' ConstantExpression ']')? Attr
 ```
 **Examples**
 ```
-register unsigned int PC [[is_pc]]; // RISC-V: program counter
-register unsigned int X[REG_LEN];   // RISC-V: general-purpose register file
+register unsigned int PC [[is_pc]]; // program counter
+register unsigned int X[REG_LEN];   // general-purpose register file
 ```
 
 ### Address spaces
