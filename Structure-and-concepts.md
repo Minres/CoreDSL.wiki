@@ -1,0 +1,37 @@
+The file extension for CoreDSL 2 files is `.core_desc`.
+
+The following grammar defines the structure of a CoreDSL 2 file.
+We use an EBNF-like notation with the following operators: alternative `|`, zero or one repetitions `?`, zero or more repetitions `*`, one or more repetitions `+`, and unordered list `@`.
+Parentheses `( )` group grammar symbols.
+Tokens are enclosed in single quotes.
+By convention, lexer rule names are ALL_CAPS, and parser rule names are in CamelCase, beginning with a capital letter.
+
+The top-level entity is the *core description*.
+```
+CoreDescription ::= Import* (InstructionSet | CoreDefinition)*
+```
+
+A CoreDSL 2 file may *import* core descriptions from other files.
+```
+Import          ::= 'import' STRING ';'
+```
+
+A core description contains an arbitrary number of *instruction sets* and/or *core definitions*.
+Both entities are structured into *sections*, describing *architectural state*, internal and external *functions*, and *instructions*.
+Additional sections may be added in the future versions of the language.
+```
+InstructionSet  ::= 'InstructionSet' ID ('extends' ID)? '{' Sections '}'
+CoreDefinition  ::= 'CoreDef' ID ('provides' ID (',' ID)*)? '{' Sections '}'
+Sections        ::= @(ArchState? Functions? Instructions?)
+ArchState       ::= 'architectural_state' '{' ArchStateItem* '}'
+Functions       ::= 'functions' '{' Function* '}'
+Instructions    ::= 'instructions' '{' Instruction* '}'
+```
+
+### CoreDef and InstructionSet
+
+The `CoreDef` construct models a processor core conforming to the given architectural description.
+The `InstructionSet` construct allows the separation of instruction set definition and core definition.
+Hence, by referencing it in the optional `provides` clause, the same instruction set definition can be reused in multiple core definitions.
+Instruction sets may be organised hierarchically: An instruction set may `extend` a previously defined super instruction set, inheriting its architectural state, functions and instructions.
+The semantics of the `provides`- and `extends`-clauses are defined in detail in TODO.
