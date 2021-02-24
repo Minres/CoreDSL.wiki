@@ -26,7 +26,6 @@ The current specification of the C language shall provide fall-back rules for an
 [Base](https://github.com/Minres/RISCV_ISA_CoreDSL/blob/feature/core_dsl_2.0/RISCVBase.core_desc)
 [RV32I](https://github.com/Minres/RISCV_ISA_CoreDSL/blob/feature/core_dsl_2.0/https://github.com/Minres/RISCV_ISA_CoreDSL/blob/feature/core_dsl_2.0/RV32I.core_desc)
 [RV64I](https://github.com/Minres/RISCV_ISA_CoreDSL/blob/feature/core_dsl_2.0/https://github.com/Minres/RISCV_ISA_CoreDSL/blob/feature/core_dsl_2.0/RV64I.core_desc)
-Extensions:
 [A](https://github.com/Minres/RISCV_ISA_CoreDSL/blob/feature/core_dsl_2.0/RVA.core_desc)
 [C](https://github.com/Minres/RISCV_ISA_CoreDSL/blob/feature/core_dsl_2.0/RVC.core_desc)
 [D](https://github.com/Minres/RISCV_ISA_CoreDSL/blob/feature/core_dsl_2.0/RVD.core_desc)
