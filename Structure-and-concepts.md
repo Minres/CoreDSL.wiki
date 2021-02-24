@@ -44,6 +44,7 @@ The semantics of the `provides`- and `extends`-clauses are defined in detail in 
 ## Architectural state
 
 The `architectural_state` section may contain a subset of declarations and assignments that carry a special meaning for the modelled ISA.
+In all forms, optional [attributes](https://github.com/Minres/CoreDSL/wiki/Attributes) can impose further constraints.
 
 ### Implementation parameters
 
@@ -52,11 +53,13 @@ They may be initialised at the declaration site, or assigned in another `archite
 A numerical value must be uniquely determinable for each core definition, after considering all instruction sets listed in the `provides` clause, and the core definition's own architectural state definitions.
 See [Scoping](https://github.com/Minres/CoreDSL/wiki/Scoping) for details.
 ```
-ArchStateItem ::= TypeSpecifier? ID ('=' ConstantExpression)? ';'
+ArchStateItem ::= TypeSpecifier? ID ('=' ConstantExpression)? Attribute* ';'
 ```
-**Example**
+**Examples**
 ```
+unsigned int XLEN;
 unsigned int REG_LEN = 32;
+XLEN = 32;
 ```
 
 ### Registers
@@ -64,7 +67,6 @@ unsigned int REG_LEN = 32;
 A variable declaration with the `register` keyword defines a single, architectural *register*.
 If an array-like dimension specification is present, a *register file* is declared.
 The dimension must be a constant expression comprised exclusively of literals and implementation parameters.
-Optional [attributes](https://github.com/Minres/CoreDSL/wiki/Attributes) can impose further constraints on the register(s). 
 ```
 ArchStateItem ::= 'register' TypeSpecifier ID ('[' ConstantExpression ']')? Attribute* ';'
 ```
@@ -72,6 +74,31 @@ ArchStateItem ::= 'register' TypeSpecifier ID ('[' ConstantExpression ']')? Attr
 ```
 register unsigned int PC [[is_pc]]; // RISC-V: program counter
 register unsigned int X[REG_LEN];   // RISC-V: general-purpose register file
+```
+
+### Address spaces
+
+An `extern` array declaration represents an *address space* of the given type and size.
+```
+ArchStateItem ::= 'extern' TypeSpecifier ID ('[' ConstantExpression ']')? Attribute* ';'
+```
+**Examples**
+```
+extern char         MEM[1 << XLEN];
+extern unsigned int CSR[4096];
+```
+
+### Aliases
+
+A declaration with an ampersand token between the type specifier and the identifier introduces an \emph{alias}.
+The initialisation is mandatory, and the initial value must reference another register or a single element of a register file or address space.
+```
+ArchStateItem ::= TypeSpecifier '&' ID '=' ConstantExpression Attribute* ';'
+```
+**Example**
+```
+unsigned int &ZERO = X[0];
+unsigned int &mvendorid = CSR[0xF11];
 ```
 
 ## Functions
