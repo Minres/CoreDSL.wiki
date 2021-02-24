@@ -140,8 +140,12 @@ Named fields can occur multiple times in the encoding (with different bit ranges
 ```
 SW { encoding: offset[11:5] :: src[4:0] :: base[4:0] :: 0b010 :: offset[4:0] :: 0b0100011; ...
 ```
-TODO: Treating the pattern fields as integers may discard (important!) leading zeros from the "concatenation".
+TODO: Treating the pattern fields as integers may discard (important!) leading zeros from the concatenation.
 
 ### Disassembler format
 
+TODO: Eyck
+
 ### Behaviour
+
+The statement following the `behavior` tag defines the instruction's (arbitrarily complex) semantic, written in the C-inspired language defined in the remainder of this specification document.
