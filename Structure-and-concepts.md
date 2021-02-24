@@ -43,6 +43,17 @@ The semantics of the `provides`- and `extends`-clauses are defined in detail in 
 
 ## Architectural state
 
+The `architectural_state` section may contain a subset of declarations and assignments that carry a special meaning for the modelled ISA.
+
+### Implementation parameters
+Simple variable declarations yields *implementation parameters*.
+They may be initialised at the declaration site, or assigned in another `architectural_state` section.
+A numerical value must be uniquely determinable for each core definition, after considering all instruction sets listed in the `provides` clause, and the core definition's own architectural state definitions.
+```
+ArchStateItem ::= TypeSpecifier? ID ('=' ConstantExpression)? ';'
+```
+
+
 ## Functions
 
 ## Instructions
