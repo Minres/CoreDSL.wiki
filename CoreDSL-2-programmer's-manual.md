@@ -45,7 +45,3 @@ The current specification of the C language shall provide fall-back rules for an
 [D](https://github.com/Minres/RISCV_ISA_CoreDSL/blob/feature/core_dsl_2.0/RVD.core_desc)
 [F](https://github.com/Minres/RISCV_ISA_CoreDSL/blob/feature/core_dsl_2.0/RVF.core_desc)
 [M](https://github.com/Minres/RISCV_ISA_CoreDSL/blob/feature/core_dsl_2.0/RVA.core_desc)
-
----
-
-[Thoughts on type system](https://github.com/Minres/CoreDSL/wiki/Type-System-Rules)
