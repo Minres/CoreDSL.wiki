@@ -20,6 +20,20 @@ The current specification of the C language shall provide fall-back rules for an
 
 [Structure and concepts](https://github.com/Minres/CoreDSL/wiki/Structure-and-concepts)
 
+[Scoping and inheritance](https://github.com/Minres/CoreDSL/wiki/Scoping)
+
+[Types](https://github.com/Minres/CoreDSL/wiki/Types)
+
+[Literals](https://github.com/Minres/CoreDSL/wiki/Literals)
+
+[Expressions](https://github.com/Minres/CoreDSL/wiki/Expressions)
+
+[Declarations](https://github.com/Minres/CoreDSL/wiki/Declarations)
+
+[Statements](https://github.com/Minres/CoreDSL/wiki/Statements)
+
+[Attributes](https://github.com/Minres/CoreDSL/wiki/Attributes)
+
 # Examples
 
 **RISC-V**:
