@@ -48,7 +48,7 @@ In all forms, optional [attributes](https://github.com/Minres/CoreDSL/wiki/Attri
 
 ### Implementation parameters
 
-Simple variable declarations yields *implementation parameters*.
+Simple variable declarations yield *implementation parameters*.
 They may be initialised at the declaration site, or assigned in another `architectural_state` section.
 A numerical value must be uniquely determinable for each core definition, after considering all instruction sets listed in the `provides` clause, and the core definition's own architectural state definitions.
 See [Scoping](https://github.com/Minres/CoreDSL/wiki/Scoping) for details.
