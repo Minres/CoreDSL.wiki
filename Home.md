@@ -18,6 +18,17 @@ Note that we consider supporting the generation of a *complete* core implementat
 
 ## Examples
 
+**RISC-V**:
+[Base](https://github.com/Minres/RISCV_ISA_CoreDSL/blob/feature/core_dsl_2.0/RISCVBase.core_desc)
+[RV32I](https://github.com/Minres/RISCV_ISA_CoreDSL/blob/feature/core_dsl_2.0/https://github.com/Minres/RISCV_ISA_CoreDSL/blob/feature/core_dsl_2.0/RV32I.core_desc)
+[RV64I](https://github.com/Minres/RISCV_ISA_CoreDSL/blob/feature/core_dsl_2.0/https://github.com/Minres/RISCV_ISA_CoreDSL/blob/feature/core_dsl_2.0/RV64I.core_desc)
+Extensions:
+[A](https://github.com/Minres/RISCV_ISA_CoreDSL/blob/feature/core_dsl_2.0/RVA.core_desc)
+[C](https://github.com/Minres/RISCV_ISA_CoreDSL/blob/feature/core_dsl_2.0/RVC.core_desc)
+[D](https://github.com/Minres/RISCV_ISA_CoreDSL/blob/feature/core_dsl_2.0/RVD.core_desc)
+[F](https://github.com/Minres/RISCV_ISA_CoreDSL/blob/feature/core_dsl_2.0/RVF.core_desc)
+[M](https://github.com/Minres/RISCV_ISA_CoreDSL/blob/feature/core_dsl_2.0/RVA.core_desc)
+
 ---
 
 [Thoughts on type system](https://github.com/Minres/CoreDSL/wiki/Type-System-Rules)
