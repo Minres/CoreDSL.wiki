@@ -90,7 +90,7 @@ extern unsigned int CSR[4096];
 
 ### Aliases
 
-A declaration with an ampersand token between the type specifier and the identifier introduces an \emph{alias}.
+A declaration with an ampersand token between the type specifier and the identifier introduces an *alias*.
 The initialisation is mandatory, and the initial value must reference another register or a single element of a register file or address space.
 ```
 ArchStateItem ::= TypeSpecifier '&' ID '=' ConstantExpression Attribute* ';'
