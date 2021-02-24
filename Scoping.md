@@ -1,0 +1,2 @@
+- How to elaborate implementation parameters.
+- Semantics of inheritance and `CoreDef`'s `provides`.
