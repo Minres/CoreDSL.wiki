@@ -1,0 +1,7 @@
+- Operand conversion rules (general, e.g. signed <op> unsigned yields signed)
+- Operator precedence (basically as in C, but weave in CoreDSL-specific operators)
+- Operator-(group)-specific type rules (e.g. signed<5> + unsigned<5> = signed<7>)
+- New operators
+    - Concatenation `::`
+    - Bit access `[ ]`
+    - Bit range `[ : ]`
