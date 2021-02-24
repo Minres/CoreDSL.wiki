@@ -14,7 +14,10 @@ Note that we consider supporting the generation of a *complete* core implementat
 
 [Concurrency](https://github.com/Minres/CoreDSL/wiki/Introduction:-Concurrency)
 
-## Language
+## Language specification
+
+**This document is an early draft.**
+The current specification of the C language shall provide fall-back rules for any aspect not yet discussed here.
 
 ## Examples
 
