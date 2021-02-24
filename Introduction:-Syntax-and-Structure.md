@@ -1,5 +1,3 @@
-### Syntax and structure
-
 The code below shows the CoreDSL2 description of a simple core implementing a subset of the RISC-V base ISA, shortened here for the purpose of highlighting the basic concepts used in the language.
 
 The top-level entity, modelling a processor core, is the `CoreDef`.
