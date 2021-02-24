@@ -39,7 +39,7 @@ The `CoreDef` construct models a processor core conforming to the given architec
 The `InstructionSet` construct allows the separation of instruction set definition and core definition.
 Hence, by referencing it in the optional `provides` clause, the same instruction set definition can be reused in multiple core definitions.
 Instruction sets may be organised hierarchically: An instruction set may `extend` a previously defined super instruction set, inheriting its architectural state, functions and instructions.
-The semantics of the `provides`- and `extends`-clauses are defined in detail in TODO.
+The semantics of the `provides`- and `extends`-clauses are defined in detail in [Scoping](https://github.com/Minres/CoreDSL/wiki/Scoping).
 
 ## Architectural state
 
@@ -49,6 +49,7 @@ The `architectural_state` section may contain a subset of declarations and assig
 Simple variable declarations yields *implementation parameters*.
 They may be initialised at the declaration site, or assigned in another `architectural_state` section.
 A numerical value must be uniquely determinable for each core definition, after considering all instruction sets listed in the `provides` clause, and the core definition's own architectural state definitions.
+See [Scoping](https://github.com/Minres/CoreDSL/wiki/Scoping) for details.
 ```
 ArchStateItem ::= TypeSpecifier? ID ('=' ConstantExpression)? ';'
 ```
