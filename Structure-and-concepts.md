@@ -103,7 +103,7 @@ unsigned int &mvendorid = CSR[0xF11];
 
 ## Functions
 
-The `functions` section contains *function* declarations and definitions following the usual C syntax.
+The `functions` section contains *function declarations and definitions* following the usual C syntax.
 ```
 Function ::= 'extern'? TypeSpecifier ID '(' ParameterList ')' ';'
           |  TypeSpecifier ID '(' ParameterList ')' CompoundStatement
@@ -113,3 +113,35 @@ The `extern` keyword marks a declaration as a *black box*.
 Its invocation and behaviour is implementation-specific.
 
 ## Instructions
+
+The `instructions` sections contains an arbitrary number of *instruction definitions* in the following format below.
+```
+Instruction   ::= ID Attribute* '{'
+                    'encoding' ':' EncodingSpec ';'
+                    ('args_disass' ':' STRING ';')?
+                    'behavior' ':' Statement
+                  '}'
+```
+After the instruction name, optional [attributes](https://github.com/Minres/CoreDSL/wiki/Attributes) may be present.
+The instruction body is organised into tagged components.
+
+### Encoding
+The `encoding` specifies the instruction encoding, which is a concatenation of *fields*.
+```
+EncodingSpec  ::= EncodingField ('::' EncodingField)*
+EncodingField ::= (ID '[' IntegerConstant ':' IntegerConstant ']') | IntegerConstant
+```
+We distinguish named fields and patterns.
+Named fields comprise an identifier and a bit range, and can be thought of as parameters to the instruction.
+Patterns are integer constants intended to be matched in an instruction decode stage (or similar).
+Named fields can occur multiple times in the encoding (with different bit ranges), to denote that the value is encoding using non-consecutive bits in the instruction word.
+
+**Example**
+```
+SW { encoding: offset[11:4] :: src[4:0] :: base[4:0] :: 0b010 :: offset[4:0] :: 0b0100011; ...
+```
+TODO: Treating the pattern fields as integers may discard (important!) leading zeros from the "concatenation".
+
+### Disassembler format
+
+### Behaviour
