@@ -1,1 +1,1 @@
-(CoreDSL 2 programmer's manual)[https://github.com/Minres/CoreDSL/wiki/CoreDSL-2-programmer's-manual]
+[CoreDSL 2 programmer's manual](https://github.com/Minres/CoreDSL/wiki/CoreDSL-2-programmer's-manual)
