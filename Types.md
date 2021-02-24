@@ -17,3 +17,6 @@ Cast:
 - `(unsigned)` makes unsigned data type without changing size
 - casting a signed type to an unsigned type with different size converts first changes size and then converts to unsigned
 - casting an unsigned type to a signed type with different size converts first changes size and then convert to signed
+
+---
+TODO: Floating-point types, and custom variants thereof.
