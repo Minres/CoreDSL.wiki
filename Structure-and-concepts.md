@@ -148,6 +148,6 @@ TODO: Eyck
 
 ### Behaviour
 
-The statement following the `behavior` tag defines the instruction's (arbitrarily complex) semantic, written in the C-inspired language defined in the remainder of this specification document.
+The statement following the `behavior` tag expresses the instruction's (arbitrarily complex) semantic, written in the C-inspired language defined in the remainder of this specification document.
 
 TODO: Should probably switch all text to American English.
