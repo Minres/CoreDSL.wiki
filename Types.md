@@ -21,21 +21,21 @@ The concrete floating-point semantics are **implementation-specific** and are no
 ## Type aliases
 
 The following type aliases are built-in:
-| Alias                | ...                  | Maps to              |
-| :------------------- | :------------------- | -------------------: |
-| `char`               | `signed char`        | `signed<8>`          |
-| `short`              | `signed short`       | `signed<16>`         |
-| `int`                | `signed int`         | `signed<32>`         |
-| `long`               | `signed long`        | `signed<64>`         |
-| `long long`          | `signed long long`   | `signed<128>`        |
-| `bool`               |                      | `unsigned<1>`        |
-|                      | `unsigned char`      | `unsigned<8>`        |
-|                      | `unsigned short`     | `unsigned<16>`       |
-|                      | `unsigned int`       | `unsigned<32>`       |
-|                      | `unsigned long`      | `unsigned<64>`       |
-|                      | `unsigned long long` | `unsigned<128>`      |
-| `float`              |                      | `float<1,8,23,127>`  |
-| `double`             |                      | `float<1,11,52,1023> |
+| Alias                | ...                  | Maps to               |
+| :------------------- | :------------------- | --------------------: |
+| `char`               | `signed char`        | `signed<8>`           |
+| `short`              | `signed short`       | `signed<16>`          |
+| `int`                | `signed int`         | `signed<32>`          |
+| `long`               | `signed long`        | `signed<64>`          |
+| `long long`          | `signed long long`   | `signed<128>`         |
+| `bool`               |                      | `unsigned<1>`         |
+|                      | `unsigned char`      | `unsigned<8>`         |
+|                      | `unsigned short`     | `unsigned<16>`        |
+|                      | `unsigned int`       | `unsigned<32>`        |
+|                      | `unsigned long`      | `unsigned<64>`        |
+|                      | `unsigned long long` | `unsigned<128>`       |
+| `float`              |                      | `float<1,8,23,127>`   |
+| `double`             |                      | `float<1,11,52,1023>` |
 
 
 Note that `unsigned`/`signed` without a size specification is not allowed.
