@@ -63,7 +63,7 @@ ptr = &B[2]; // error, reassigning to new entity
 - Ground rule: *Never loose precision or sign-information in implicit casts!*
 - The choice of zero- or sign-extension depends on the signedness of the *source* type.
 - Casting a signed type to an unsigned type with different size first changes size and then converts to unsigned
-- casting an unsigned type to a signed type with different size first changes size and then convert to signed
+- Casting an unsigned type to a signed type with different size first changes size and then convert to signed
 - Special casts:
     - `(signed)` makes signed data type without changing size
     - `(unsigned)` makes unsigned data type without changing size
@@ -81,6 +81,15 @@ s3 = s4; // error, prevent implicit truncation
 u3 = s3; // error, negative values potentially lost
 s3 = u3; // error, signed<3> cannot represent value range of unsigned<3>
 s3 = u2; // ok, signed<3> can represent unsigned<2> completely
+
+u3 = (unsigned<3>) u4; // explicit truncation
+s3 = (signed<3>)   s4; // dito
+u3 = (unsigned)    s3; // sign-bit loses special meaning
+s3 = (signed)      u3; // u3's MSB will become the sign-bit
+
+u4 = (unsigned<4>) s2; // equivalent to (unsigned) ((signed<4>) s2)
+s4 = (signed<4>)   u2; // equivalent to (signed) ((unsigned<4>) u2)
+//     ( ^^ explicit cast is optional here)
 ```
 
 **TODO** Extend scheme to FP types.
