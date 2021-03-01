@@ -31,7 +31,7 @@ Note that `unsigned`/`signed` without a size specification is not allowed.
 ### Floating-point types
 
 CoreDSL 2 does not offer language support for floating-point types and arithmetic at this time.
-Instead, users are encouraged in integrate an external library (software, or IP cores) via the blackbox mechanism.
+Instead, users are encouraged to integrate an external library (software, or IP cores) via the blackbox mechanism.
 The keywords `float` and `double` are reserved for future extensions of CoreDSL.
 
 ## Derived types
