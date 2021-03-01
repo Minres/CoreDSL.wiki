@@ -9,16 +9,6 @@ IntegerType ::= ('signed' | 'unsigned') '<' ConstantExpression '>'
 The expression in the angle brackets denotes the width/size in bits, and may only comprise literals and implementation parameters.
 Implementations shall use a two's complement encoding for integer values.
 
-### Floating-point types
-
-CoreDSL 2 has a built-in floating point type which requires the specification of the number of bits for sign, exponent, mantissa, and the exponent bias, represented by the constant expressions which may only comprise literals and implementation parameters.
-```
-FloatingType ::= 'float' '<' ConstantExpression ',' ConstantExpression ','
-                             ConstantExpression ',' ConstantExpression '>'
-              |  FloatingTypeAlias
-```
-The concrete floating-point semantics are **implementation-specific** and are not required to be IEEE-754 compliant.
-
 ### Type aliases
 
 The following type aliases are built-in:
@@ -35,11 +25,14 @@ The following type aliases are built-in:
 |                      | `unsigned int`       | `unsigned<32>`        |
 |                      | `unsigned long`      | `unsigned<64>`        |
 |                      | `unsigned long long` | `unsigned<128>`       |
-| `float`              |                      | `float<1,8,23,127>`   |
-| `double`             |                      | `float<1,11,52,1023>` |
-
 
 Note that `unsigned`/`signed` without a size specification is not allowed.
+
+### Floating-point types
+
+CoreDSL 2 does not offer language support for floating-point types and arithmetic at this time.
+Instead, users are encouraged in integrate an external library (software, or IP cores) via the blackbox mechanism.
+The keywords `float` and `double` are reserved for future extensions of CoreDSL.
 
 ## Derived types
 
@@ -95,5 +88,3 @@ u2 = (unsigned<2>) s4; // equivalent to (unsigned) ((signed<2>) s4), s4 is trunc
 s2 = (signed<2>)   u4; // equivalent to (signed) ((unsigned<2>) u4), u4 is truncated
 
 ```
-
-**TODO** Extend scheme to FP types.
