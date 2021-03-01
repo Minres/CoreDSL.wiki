@@ -1,17 +1,30 @@
 ## Integer literals
-Literals supported in addition to standard C:
-- C-style bit literals `0b101101`
-- Verilog-style literals `<size>'<signed><base><value>`
 
-C-style integer literals have the minimally required width and signedness:
+### C-style literals
+
+CoreDSL 2 supports C-style literals in binary, octal, decimal and hexadecimal representations.
+- binary: `0b101010`
+- octal: `052`
+- decimal: `42`
+- hexadecimal: `0x42`
+
+These literals have the signed type with the minimal width required to represent the value.
+The `u` (or `U`) suffix indicates unsigned literals.
 ```
    0  : signed<1>
    1  : signed<2>
    1u : unsigned<1>
   -1  : signed<1>
    3  : signed<3>
+  17u : unsigned<5>
 ```
+The `l` and `ll` (or `L` and `LL`) suffixes would interfere with this mechanism and hence are not allowed.
 
+As `bool` is an alias for `unsigned<1>`, we define `bool false = 0u, true = 1u;`.
+
+### Verilog-style literals
+
+- Verilog-style literals `<size>'<signed><base><value>`
 Verilog-style literals have width and signedness as given:
 ```
 7'd42   : unsigned<7>
@@ -19,6 +32,8 @@ Verilog-style literals have width and signedness as given:
 ```
 
 ## Floating-point literals
+
+**TODO**
 
 ## Character/string literals
 
