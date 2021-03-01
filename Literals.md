@@ -37,10 +37,6 @@ The base may be `b` (binary), `o` (octal), `d` (decimal) or `h` (hexadecimal).
 Note that we do not exploit the asymmetry of the two's complement representation here.
 Technically, `-1` could be represented as a `signed<1>` type (i.e., just the sign bit), but as it is parsed as `UnaryMinus(IntLiteral(1))`, the type rules mandate that `-1` has the static type `signed<2>`.
 
-## Floating-point literals
-
-**TODO**
-
 ## Character/string literals
 
 CoreDSL 2 supports C-like character (`'c'`) and string (`"string"`) literals.
