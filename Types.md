@@ -90,6 +90,9 @@ s3 = (signed)      u3; // u3's MSB will become the sign-bit
 u4 = (unsigned<4>) s2; // equivalent to (unsigned) ((signed<4>) s2)
 s4 = (signed<4>)   u2; // equivalent to (signed) ((unsigned<4>) u2)
 //     ( ^^ explicit cast is optional here)
+u2 = (unsigned<2>) s4; // equivalent to (unsigned) ((signed<2>) s4)
+s2 = (signed<2>)   u4; // equivalent to (signed) ((unsigned<2>) u4)
+
 ```
 
 **TODO** Extend scheme to FP types.
