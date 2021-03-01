@@ -1,3 +1,38 @@
+## Integer types
+
+CoreDSL 2 supports *arbitrary precision signed and unsigned integer types*.
+```
+IntegerType ::= ('signed' | 'unsigned') '<' ConstantExpression '>'
+```
+The expression in the angle brackets denotes the width/size in bits, and may only comprise literals and implementation parameters.
+Implementations shall use a two's complement encoding for integer values.
+
+### Alias
+
+The following type aliases are built-in:
+```
+char               === signed char      ===   signed<8>
+short              === signed short     ===   signed<16>
+int                === signed int       ===   signed<32>
+long               === signed long      ===   signed<64>
+long long          === signed long long ===   signed<128>
+unsigned char                           === unsigned<8>
+unsigned short                          === unsigned<16>
+unsigned int                            === unsigned<32>
+unsigned long                           === unsigned<64>
+unsigned long long                      === unsigned<128>
+```
+Note that `unsigned`/`signed` without a size specification is not allowed.
+
+## Floating-point types
+
+## Derived types
+
+
+## Casting
+
+***
+
 Declaration:
 - `char` === `signed char` === `signed<8>`
 - `short` === `signed short` === `signed<16>`
