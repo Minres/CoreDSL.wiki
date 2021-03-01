@@ -63,7 +63,7 @@ ptr = &B[2]; // error, reassigning to new entity
 - Ground rule: *Never loose precision or sign-information in implicit casts!*
 - The choice of zero- or sign-extension depends on the signedness of the *source* type.
 - Casting a signed type to an unsigned type with different size first changes size and then converts to unsigned
-- Casting an unsigned type to a signed type with different size first changes size and then convert to signed
+- Casting an unsigned type to a signed type with different size first changes size and then converts to signed
 - Special casts:
     - `(signed)` makes signed data type without changing size
     - `(unsigned)` makes unsigned data type without changing size
