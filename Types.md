@@ -60,10 +60,27 @@ ptr = &B[2]; // error, reassigning to new entity
 
 ## Casting
 
-- never loose precision in implicit casts
-- `(signed)` makes signed data type without changing size
-- `(unsigned)` makes unsigned data type without changing size
-- casting a signed type to an unsigned type with different size converts first changes size and then converts to unsigned
-- casting an unsigned type to a signed type with different size converts first changes size and then convert to signed
+- Ground rule: *Never loose precision or sign-information in implicit casts!*
+- The choice of zero- or sign-extension depends on the signedness of the *source* type.
+- Casting a signed type to an unsigned type with different size first changes size and then converts to unsigned
+- casting an unsigned type to a signed type with different size first changes size and then convert to signed
+- Special casts:
+    - `(signed)` makes signed data type without changing size
+    - `(unsigned)` makes unsigned data type without changing size
+
+```C++
+unsigned<2> u2; unsigned<3> u3; unsigned<4> u4;
+signed<2>   s2; signed<3>   s3; signed<2>   s4;
+
+u3 = u2; // ok, u2 is zero-extended
+u3 = u4; // error, prevent implicit truncation
+
+s3 = s2; // ok, s2 is sign-extended
+s3 = s4; // error, prevent implicit truncation
+
+u3 = s3; // error, negative values potentially lost
+s3 = u3; // error, signed<3> cannot represent value range of unsigned<3>
+s3 = u2; // ok, signed<3> can represent unsigned<2> completely
+```
 
 **TODO** Extend scheme to FP types.
