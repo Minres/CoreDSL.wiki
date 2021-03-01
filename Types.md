@@ -43,6 +43,20 @@ Note that `unsigned`/`signed` without a size specification is not allowed.
 
 ## Derived types
 
+CoreDSL 2 adopts the C language's array, structure (keyword `struct`), union and pointer types.
+The bit-field notation in `struct`s and `union`s is supported; the bit-fields' types map to CoreDSL 2's integer types in the obvious way, for example,
+
+`struct foo { int bar : 3; unsigned baz : 17; };` is equivalent to `struct foo { signed<3> bar; unsigned<17> baz; };`.
+
+We impose an additional limitation on pointer types:
+Pointers are statically associated with the entity they point into.
+This association cannot be changed through a subsequent assignment.
+```
+int A[16], B[32];
+int *ptr = &A[3];
+ptr = &A[7]; // ok
+ptr = &B[2]; // error, reassigning to new entity
+```
 
 ## Casting
 
