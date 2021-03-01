@@ -87,11 +87,11 @@ s3 = (signed<3>)   s4; // dito
 u3 = (unsigned)    s3; // sign-bit loses special meaning
 s3 = (signed)      u3; // u3's MSB will become the sign-bit
 
-u4 = (unsigned<4>) s2; // equivalent to (unsigned) ((signed<4>) s2)
-s4 = (signed<4>)   u2; // equivalent to (signed) ((unsigned<4>) u2)
+u4 = (unsigned<4>) s2; // equivalent to (unsigned) ((signed<4>) s2), s2 is sign-extended
+s4 = (signed<4>)   u2; // equivalent to (signed) ((unsigned<4>) u2), u2 is zero-extended
 //     ( ^^ explicit cast is optional here)
-u2 = (unsigned<2>) s4; // equivalent to (unsigned) ((signed<2>) s4)
-s2 = (signed<2>)   u4; // equivalent to (signed) ((unsigned<2>) u4)
+u2 = (unsigned<2>) s4; // equivalent to (unsigned) ((signed<2>) s4), s4 is truncated (no special handling for sign bit)
+s2 = (signed<2>)   u4; // equivalent to (signed) ((unsigned<2>) u4), u4 is truncated
 
 ```
 
