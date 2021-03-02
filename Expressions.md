@@ -5,7 +5,7 @@ Below, we introduce new operators and adapt the type rules for the arbitrary-pre
 
 ### Bit access
 
-We reuse the normal subscript operator `[ ]` to denote a single bit access to a scalar value.
+We reuse the normal subscript operator `[ ]` to denote a single *bit access* to a scalar value.
 ```
 unsigned<5> x = 5'b10101;
 x[1] = x[4]; // x == 5'b10111
