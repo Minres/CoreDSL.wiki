@@ -8,15 +8,16 @@ Below, we introduce new operators and adapt the type rules for the arbitrary-pre
 ### Bit access
 
 We reuse the normal subscript operator `[ ]` to denote a single *bit access* to a scalar value.
-```
-unsigned<5> x = 5'b10101;
-x[1] = x[4]; // x == 5'b10111
-```
-
 For a value of width *w*, index 0 refers to the least-significant bit; index *w-1* to the most-significant bit.
 The index expression must be a constant expression producing an unsigned value strictly less than the width of the scalar value.
 
 The operator always yields an lvalue/rvalue of type `unsigned<1>`.
+
+**Examples:**
+```
+unsigned<5> x = 5'b10101;
+x[1] = x[4]; // x == 5'b10111
+```
 
 ### Bit range
 
@@ -56,4 +57,16 @@ LogicalAndExpression ::= ConcatExpression
 ```
 Given an application of the operator `E1 :: E2`, with `E1` producing a value of *w1* bits and `E2` producing a value of *w2* bits, the result is a value of type `unsigned<w1 + w2>`, with the *w1* most-significant bits corresponding to `E1`, and the *w2* least-significant bits corresponding to `E2`.
 
+**Examples:**
+```
+unsigned<32> ieee_minus_one = 1 :: 8'd127 :: 23'b0;
+```
+
 ## Arithmetic type rules
+
+The basic idea here is that a result type is chosen based on the operand type(s) that guarantees no loss of precision or sign information.
+We use the following declaration when presenting the type rules:
+```
+unsigned<w1> u1; unsigned<w2> u2;
+  signed<w1> s1;   signed<w2> s2;
+```
