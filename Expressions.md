@@ -78,3 +78,11 @@ unsigned<w1> u1; unsigned<w2> u2;
 | `s1 + s2` | | `signed<wr>`, *wr* = max(*w1* + 1, *w2* + 1) |
 | `s1 + u2` | *w1* > *w2*| `signed<wr>`, *wr* = *w1* + 1 |
 | `s1 + u2` | *w1* ≤ *w2*| `signed<wr>`, *wr* = *w2* + 2 |
+
+### Subtraction
+| Expression | Conditions | Result type |
+| :--------- | :--------- | :---------- |
+| `u1 - u2` | | `signed<wr>`, *wr* = max(*w1* + 1, *w2* + 1) |
+| `s1 - s2` | | `signed<wr>`, *wr* = max(*w1* + 1, *w2* + 1) |
+| `s1 - u2` | *w1* > *w2*| `signed<wr>`, *wr* = *w1* + 1 |
+| `s1 - u2` | *w1* ≤ *w2*| `signed<wr>`, *wr* = *w2* + 2 |
