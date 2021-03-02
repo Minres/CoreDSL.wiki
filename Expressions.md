@@ -65,6 +65,8 @@ unsigned<32> ieee_minus_one = 1 :: 8'd127 :: 23'b0;
 ## Arithmetic type rules
 
 The basic idea here is that a result type is chosen based on the operand type(s) that guarantees no loss of precision or sign information.
+The operands are [converted](https://github.com/Minres/CoreDSL/wiki/Types#casting) to that result type first.
+
 We use the following declarations when presenting the type rules:
 ```
 unsigned<w1> u1; unsigned<w2> u2;
