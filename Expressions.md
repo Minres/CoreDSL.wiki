@@ -144,8 +144,8 @@ Right shifts (`>>`) are arithmetic right shifts if the left operand is signed, a
 The logical operators produce values of type `bool`, i.e. `unsigned<1>`.
 
 ### Assignment
-For simple assignments (`x = expr`), the [casting rules](https://github.com/Minres/CoreDSL/wiki/Types#casting) hold.
-Combined assignments (`x op= expr`) for variable `x` of type `T` are evaluated as `x = (T) x op (expr)`.
+For simple assignments `x = expr`, the [casting rules](https://github.com/Minres/CoreDSL/wiki/Types#casting) hold.
+Combined assignments `x op= expr` for variable `x` of type `T` are evaluated as `x = (T) x op (expr)`.
 Note that explicit cast, which means that the result of `x op (expr)` may be silently truncated.
 
 ### Post/Pre Increment/Decrement
