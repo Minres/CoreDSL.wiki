@@ -130,8 +130,24 @@ Let `X` be either `&`, `|` or `^.
 | `u1 X s2` | | `signed<wr>`, *wr* = max(*w1*, *w2*) |
 
 ### Shift operations
-Let `X` be either `<<` or `>>`
+Let `X` be either `<<` or `>>`.
+| Expression | Conditions | Result type |
+| :--------- | :--------- | :---------- |
+| `u1 X u2` | | `unsigned<wr>`, *wr* = *w1* |
+| `s1 X s2` | | `signed<wr>`, *wr* = *w1* |
+| `s1 X u2` | | `signed<wr>`, *wr* = *w1* |
+| `u1 X s2` | | `signed<wr>`, *wr* = *w1* |
+
+Right shifts (`>>`) are arithmetic right shifts if the left operand is signed, and logical right shifts otherwise.
 
 ### Logical AND, OR
 The logical operators produce values of type `bool`, i.e. `unsigned<1>`.
 
+### Assignment
+For simple assignments (`x = expr`), the [casting rules](https://github.com/Minres/CoreDSL/wiki/Types#casting) hold.
+Combined assignments (`x op= expr`) for variable `x` of type `T` are evaluated as `x = (T) x op (expr)`.
+Note that explicit cast, which means that the result of `x op (expr)` may be silently truncated.
+
+### Post/Pre Increment/Decrement
+These operators yield the same type as the variable they are applied to.
+Implicit truncation may occur.
