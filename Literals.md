@@ -43,6 +43,6 @@ CoreDSL 2 supports C-like character (`'c'`) and string (`"string"`) literals.
 Wide characters and unicode strings (`L` and `U` prefixes) are not supported.
 If an implementation supports escape sequences such as `'\n'`, `\042`, etc., these shall carry the same meaning as in C.
 
-## Structure/Union initialisers
+## Structure/Union literals
 
-**TODO**
+C-like compound literals such as `(struct foo){1, 2}` and `(union bar){.baz = 33}` are supported.
