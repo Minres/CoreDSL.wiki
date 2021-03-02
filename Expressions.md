@@ -8,7 +8,7 @@ Below, we introduce new operators and adapt the type rules for the arbitrary-pre
 We reuse the normal subscript operator `[ ]` to denote a single bit access to a scalar value.
 ```
 unsigned<5> x = 5'b10101;
-x[1] = x[4]; // x == 5'b10111;
+x[1] = x[4]; // x == 5'b10111
 ```
 
 For a value of width *w*, index 0 refers to the least-significant bit; index *w-1* to the most-significant bit.
@@ -37,8 +37,14 @@ Let `val[from : to]` be an application of the operator to a scalar value `val` w
 
 **Examples:**
 ```
-
+unsigned<5> x = 5'b11000;
+x[1:0] = x[4:3];        // x == 5'b11011
+unsigned<3> y = x[0:2]; // x ==   3'b110
 ```
+
+### Concatenation
+
+---
 
 - Operand conversion rules (general, e.g. signed <op> unsigned yields signed)
 - Operator precedence (basically as in C, but weave in CoreDSL-specific operators)
