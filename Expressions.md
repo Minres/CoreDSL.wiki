@@ -45,12 +45,12 @@ y      = x[0:2];   // y ==   3'b110
 
 ### Concatenation
 
----
+The new *concatenation* operator `::` fits in, precedence-wise, between the bitwise OR and the logical AND operators:
+```
+ConcatExpression     ::= InclusiveOrExpression
+                      |  ConcatExpression `::` InclusiveOrExpression
+LogicalAndExpression ::= ConcatExpression
+                      | LogicalAndExpression `&&` ConcatExpression
+```
+Given an application of the operator `E1 :: E2`, with `E1` producing a value of *w1* bits and `E2` producing a value of *w2* bits, the result is a value of type `unsigned<w1 + w2>`, with the *w1* most-significant bits corresponding to `E1`, and the *w2* least-significant bits corresponding to `E2`.
 
-- Operand conversion rules (general, e.g. signed <op> unsigned yields signed)
-- Operator precedence (basically as in C, but weave in CoreDSL-specific operators)
-- Operator-(group)-specific type rules (e.g. `signed<5> + unsigned<5> = signed<7>`)
-- New operators
-    - Concatenation `::`
-    - Bit access `[ ]`
-    - Bit range `[ : ]`
