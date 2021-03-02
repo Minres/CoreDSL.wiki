@@ -37,9 +37,10 @@ Let `val[from : to]` be an application of the operator to a scalar value `val` w
 
 **Examples:**
 ```
-unsigned<5> x = 5'b11000;
-x[1:0] = x[4:3];        // x == 5'b11011
-unsigned<3> y = x[0:2]; // x ==   3'b110
+unsigned<5> x; unsigned<3> y;
+x      = 5'b11000;
+x[1:0] = x[4:3];   // x == 5'b11011
+y      = x[0:2];   // y ==   3'b110
 ```
 
 ### Concatenation
