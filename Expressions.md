@@ -65,8 +65,16 @@ unsigned<32> ieee_minus_one = 1 :: 8'd127 :: 23'b0;
 ## Arithmetic type rules
 
 The basic idea here is that a result type is chosen based on the operand type(s) that guarantees no loss of precision or sign information.
-We use the following declaration when presenting the type rules:
+We use the following declarations when presenting the type rules:
 ```
 unsigned<w1> u1; unsigned<w2> u2;
   signed<w1> s1;   signed<w2> s2;
 ```
+
+### Addition
+| Expression | Conditions | Result type |
+| :--------- | :--------- | :---------- |
+| `u1 + u2` | | `unsigned<wr>`, *wr* = max(*w1* + 1, *w2* + 1) |
+| `s1 + s2` | | `signed<wr>`, *wr* = max(*w1* + 1, *w2* + 1) |
+| `s1 + u2` | *w1* > *w2*| `signed<wr>`, *wr* = *w1* + 1 |
+| `s1 + u2` | *w1* ≤ *w2*| `signed<wr>`, *wr* = *w2* + 2 |
