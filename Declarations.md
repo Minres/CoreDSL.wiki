@@ -1,0 +1,3 @@
+CoreDSL 2 supports C-like declarations and initialisations, and recognises the `static`, `extern`, `volatile`, `restrict`, `register` keywords inside the [functions](https://github.com/Minres/CoreDSL/wiki/Structure-and-concepts#functions) and [instructions](https://github.com/Minres/CoreDSL/wiki/Structure-and-concepts#instructions) sections.
+Additional, [attributes](https://github.com/Minres/CoreDSL/wiki/Attributes) may be present to augment an object.
+Note that only specific forms of declarations are allow in the [architectural_state](https://github.com/Minres/CoreDSL/wiki/Structure-and-concepts#architectural-state) sections.
