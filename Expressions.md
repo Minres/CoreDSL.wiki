@@ -14,7 +14,31 @@ x[1] = x[4]; // x == 5'b10111;
 For a value of width *w*, index 0 refers to the least-significant bit; index *w-1* to the most-significant bit.
 The index expression must be a constant expression producing an unsigned value strictly less than the width of the scalar value.
 
+The operator always yields an lvalue/rvalue of type `unsigned<1>`.
+
 ### Bit range
+
+We introduce a new operator at the same precedence level as the subscript operator, and with the following syntax:
+```
+PostfixExpression ::= '[' ConstantExpression ':' ConstantExpression ']'
+```
+The operator extracts the *bit range* denoted by colon-separated operands.
+Let `val[from : to]` be an application of the operator to a scalar value `val` with width *w*.
+`from` and `to` must be constant expressions producing unsigned values strictly less than *w*.
+
+- If `from` > `to`:
+    - result type: `unsigned<from - to + 1>`
+    - result value: concatenation of bits `val[from]`, ..., `val[to]`
+- If `from` < `to`:
+    - result type: `unsigned<to - from + 1>`
+    - result value: concatenation of bits `val[to]`, ..., `val[from]`, i.e. order is *reversed*
+- If `from` == `to`:
+    - equivalent to `val[from]`
+
+**Examples:**
+```
+
+```
 
 - Operand conversion rules (general, e.g. signed <op> unsigned yields signed)
 - Operator precedence (basically as in C, but weave in CoreDSL-specific operators)
