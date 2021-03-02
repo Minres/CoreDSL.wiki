@@ -3,6 +3,8 @@
 CoreDSL 2 inherits the expression syntax and operator precedence from the C language.
 Below, we introduce new operators and adapt the type rules for the arbitrary-precision integer types.
 
+## New operators
+
 ### Bit access
 
 We reuse the normal subscript operator `[ ]` to denote a single *bit access* to a scalar value.
@@ -54,3 +56,4 @@ LogicalAndExpression ::= ConcatExpression
 ```
 Given an application of the operator `E1 :: E2`, with `E1` producing a value of *w1* bits and `E2` producing a value of *w2* bits, the result is a value of type `unsigned<w1 + w2>`, with the *w1* most-significant bits corresponding to `E1`, and the *w2* least-significant bits corresponding to `E2`.
 
+## Arithmetic type rules
