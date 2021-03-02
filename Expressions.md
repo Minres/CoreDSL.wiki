@@ -81,17 +81,15 @@ unsigned<w1> u1; unsigned<w2> u2;
 | `u1 + s2` | *w1* ≥ *w2*| `signed<wr>`, *wr* = *w1* + 2 |
 |           | *w1* < *w2*| `signed<wr>`, *wr* = *w2* + 1 |
 
-**TODO** HERE
-
 ### Subtraction
 | Expression | Conditions | Result type |
 | :--------- | :--------- | :---------- |
 | `u1 - u2` | | `signed<wr>`, *wr* = max(*w1* + 1, *w2* + 1) |
 | `s1 - s2` | | `signed<wr>`, *wr* = max(*w1* + 1, *w2* + 1) |
 | `s1 - u2` | *w1* > *w2*| `signed<wr>`, *wr* = *w1* + 1 |
-| `s1 - u2` | *w1* ≤ *w2*| `signed<wr>`, *wr* = *w2* + 2 |
-
-`u1 - s2` analogously to the `s1 - u2` cases: two extra bits are needed if the unsigned operand is wider than the signed operand.
+|           | *w1* ≤ *w2*| `signed<wr>`, *wr* = *w2* + 2 |
+| `u1 - s2` | *w1* ≥ *w2*| `signed<wr>`, *wr* = *w1* + 2 |
+|           | *w1* < *w2*| `signed<wr>`, *wr* = *w2* + 1 |
 
 ### Multiplication
 | Expression | Conditions | Result type |
