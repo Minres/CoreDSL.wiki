@@ -13,7 +13,7 @@ The `spawn` keyword marks a statement (usually, a compound statement or a functi
 Spawn statements are only allowed as the last statement of an instruction's behavior specification (this implies that such statements cannot be nested.
 Semantically, the execution of the instruction ends at the spawned statement, which itself continues to execute in the background.
 
+[Example from the introduction](https://github.com/Minres/CoreDSL/wiki/Introduction:-Concurrency)
+
 Multiple spawn statements may overlap at runtime.
 Hence, the implementation must define an arbitration mechanism to access shared resources such as register files or address spaces.
-
-
