@@ -71,7 +71,7 @@ ptr = &B[2]; // error, reassigning to new entity
 
 ```C++
 unsigned<2> u2; unsigned<3> u3; unsigned<4> u4;
-signed<2>   s2; signed<3>   s3; signed<2>   s4;
+signed<2>   s2; signed<3>   s3; signed<4>   s4;
 
 u3 = u2; // ok, u2 is zero-extended
 u3 = u4; // error, prevent implicit truncation
