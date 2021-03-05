@@ -21,26 +21,26 @@ CoreDef My32bitRISCVCore {
 
   instructions {
     LUI {
-      encoding: imm[31:12]s :: rd[4:0] :: b0110111;
+      encoding: imm[31:12] :: rd[4:0] :: 7'b0110111;
       behavior: if (rd != 0) X[rd] = imm;
     }
     JAL [[no_cont]] {
-      encoding: imm[20:20]s :: imm[10:1]s :: imm[11:11]s :: imm[19:12]s :: rd[4:0] :: b1101111;
+      encoding: imm[20:20] :: imm[10:1] :: imm[11:11] :: imm[19:12] :: rd[4:0] :: 7'b1101111;
       behavior: {
         if (rd != 0)
-          X[rd] = (unsigned<XLEN>) PC + 4;
-        PC = (unsigned<XLEN>) PC + imm;
+          X[rd] = (unsigned<XLEN>) (PC + 4);
+        PC += (signed) imm;
       }
     }
     LW {
-      encoding: imm[11:0]s :: rs1[4:0] :: b010 :: rd[4:0] :: b0000011;
+      encoding: imm[11:0] :: rs1[4:0] :: b010 :: rd[4:0] :: 7'b0000011;
       behavior: if (rd != 0) {
-        unsigned<XLEN> base = (unsigned<XLEN>) X[rs1] + imm;
+        unsigned<XLEN> base = (unsigned<XLEN>) (X[rs1] + (signed) imm);
         X[rd] = MEM[base] :: MEM[base + 1] :: MEM[base + 2] :: MEM[base + 3];
       }
     }
     XOR {
-      encoding: b0000000 :: rs2[4:0] :: rs1[4:0] :: b100 :: rd[4:0] :: b0110011;
+      encoding: 7'b0000000 :: rs2[4:0] :: rs1[4:0] :: 3'b100 :: rd[4:0] :: 7'b0110011;
       behavior: if (rd != 0) X[rd] = X[rs1] ^ X[rs2];
     }
     // ... many more instructions, omitted for brevity
