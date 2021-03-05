@@ -5,7 +5,7 @@ It is split into several, optional sections.
 In this example, only the `architectural_state` (declarations of constants, registers and address spaces) and `instructions` (definitions of instruction encoding and behaviour) sections are used.
 
 In general, the syntax follows the conventions of the C/C++ language family.
-The manipulation of non-byte-sized data is common in the specification of instruction semantics, hence, we support arbitrary-precision integer types (with an explicit width specification in bits, e.g. `unsigned<XLEN>`), bit literals (`b010`), and bit-level operators such as bit ranges (`[4:0]`) and concatenation (`::`).
+The manipulation of non-byte-sized data is common in the specification of instruction semantics, hence, we support arbitrary-precision integer types (with an explicit width specification in bits, e.g. `unsigned<XLEN>`), bit literals (`3'b010`), and bit-level operators such as bit ranges (`[4:0]`) and concatenation (`::`).
 We borrow C++'s attribute notation to augment declarations and instructions with additional information, e.g. marking a register as the core's program counter with the attribute `[[is_pc]]`.
 
 ```
