@@ -11,12 +11,12 @@ We borrow C++'s attribute notation to augment declarations and instructions with
 ```
 CoreDef My32bitRISCVCore {
   architectural_state {
-             unsigned        REG_LEN = 32;  // constant
-             unsigned        XLEN = 32;     // constant
+             unsigned int    REG_LEN = 32;  // constant
+             unsigned int    XLEN = 32;     // constant
     register unsigned<XLEN>  X[REG_LEN];    // register file
     register unsigned<XLEN>  PC [[is_pc]];  // single register with attribute
              unsigned<XLEN>& ZERO = X[0];   // register alias
-    extern   char            MEM[1<<XLEN];  // address space declaration
+    extern   unsigned<8>     MEM[1<<XLEN];  // address space declaration
   }
 
   instructions {
