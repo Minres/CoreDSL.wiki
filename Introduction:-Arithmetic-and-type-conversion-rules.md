@@ -13,7 +13,7 @@ Additionally, it contributes to the generation of resource-efficient hardware in
 ```
 instructions {
   LUMINANCE {
-    encoding: b0000000 :: rs2[4:0] :: rs1[4:0] :: b011 :: rd[4:0] :: b0010111;
+    encoding: 7'b0 :: rs2[4:0] :: rs1[4:0] :: 3'b011 :: rd[4:0] :: 7'b0010111;
     behavior: {
       unsigned<10> r, g, b;
 
@@ -23,12 +23,12 @@ instructions {
       b = X[rs1][ 9: 0];
 
       // scale for human perception, using 10-bit fractional values
-      r = (unsigned<10>) (r * 218u >> 10); // 18-bit multiplication and shift
-      g = (unsigned<10>) (g * 732u >> 10); // 20-bit multiplication and shift
-      b = (unsigned<10>) (b *  74u >> 10); // 17-bit multiplication and shift
+      r = (unsigned<10>) (r * 218 >> 10); // 18-bit multiplication and shift
+      g = (unsigned<10>) (g * 732 >> 10); // 20-bit multiplication and shift
+      b = (unsigned<10>) (b *  74 >> 10); // 17-bit multiplication and shift
 
       // compute luminance
-      X[rd] = (r + g + b) / 3u;
+      X[rd] = (r + g + b) / 3;
       //         ^   ^    ^ 12-bit division
       //             12-bit addition
       //         11-bit addition
