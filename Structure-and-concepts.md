@@ -138,9 +138,9 @@ Named fields can occur multiple times in the encoding (with different bit ranges
 
 **Example**
 ```
-SW { encoding: offset[11:5] :: src[4:0] :: base[4:0] :: 0b010 :: offset[4:0] :: 0b0100011; ...
+SW { encoding: offset[11:5] :: src[4:0] :: base[4:0] :: 3'b010 :: offset[4:0] :: 7'b0100011; ...
 ```
-TODO: Treating the pattern fields as integers may discard (important!) leading zeros from the concatenation.
+We recommend to use [Verilog-style](https://github.com/Minres/CoreDSL/wiki/Literals#verilog-style-literals) integer literals in the encoding, as a C-style bit-literals will not capture leading zeros (e.g., `0b010` == `2'b10`, not `3'b010` as one might expect).
 
 ### Disassembler format
 
