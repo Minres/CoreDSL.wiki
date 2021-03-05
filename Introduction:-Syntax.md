@@ -33,7 +33,7 @@ CoreDef My32bitRISCVCore {
       }
     }
     LW {
-      encoding: imm[11:0] :: rs1[4:0] :: b010 :: rd[4:0] :: 7'b0000011;
+      encoding: imm[11:0] :: rs1[4:0] :: 3'b010 :: rd[4:0] :: 7'b0000011;
       behavior: if (rd != 0) {
         unsigned<XLEN> base = (unsigned<XLEN>) (X[rs1] + (signed) imm);
         X[rd] = MEM[base] :: MEM[base + 1] :: MEM[base + 2] :: MEM[base + 3];
