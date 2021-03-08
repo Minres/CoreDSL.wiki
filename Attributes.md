@@ -5,10 +5,15 @@ Can only occur in the [architectural_state](https://github.com/Minres/CoreDSL/wi
 unsigned<XLEN> PC [[is_pc]];
 ```
 
+## Instruction set attributes
+
+`[[enable=<condition>]]`indicates that the instruction set is ony active if condition evaluates to true
+
 ## Instruction attributes
-**TODO** Eyck
-- `[[no_cont]]`
-- `[[cond]]`
+
+- `[[no_cont]]` marks an instruction as changing the control flow e.g. a jump or raising a trap
+- `[[cond]]` marks an instruction as conditionally changing the control flow e.g a conditional jump
+- `[[flush]]` indicates an instruction changing the instruction memory
 
 ## Synthesis control
 `[[do_not_synthesize]]` directs a hardware synthesis tool to replace a call to a function with this attribute with an instance of a user-provided IP core with the same semantics as the function's body.
