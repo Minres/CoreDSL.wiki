@@ -30,7 +30,7 @@ CoreDefinition  ::= 'CoreDef' ID ('provides' ID (',' ID)*)? '{' Sections '}'
 Sections        ::= @(ArchState? Functions? Instructions?)
 ArchState       ::= 'architectural_state' '{' ArchStateItem* '}'
 Functions       ::= 'functions' '{' Function* '}'
-Instructions    ::= 'instructions' '{' Instruction* '}'
+Instructions    ::= 'instructions' Attribute* '{' Instruction* '}'
 ```
 
 ## CoreDef and InstructionSet
