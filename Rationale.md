@@ -25,8 +25,8 @@ In consequence, different evaluations of an expression result in differently-typ
 INT : u<3>   INT : u<3>   INT : u<3>   INT : u<3> ║ INT : u<3>   INT : u<3>   INT : u<3>   INT : u<3>
 ```
 One could argue that the addition (or analogously, any other binary operation) is no longer associative, because the 4-bit, 5-bit and 6-bit `+` are different operators.
-However, we believe this is unproblematic in practice:
-1. The [arithmetic rules](https://github.com/Minres/CoreDSL/wiki/Expressions#arithmetic-type-rules) unique define the result types and required conversions for any (either implicit, or explicit through parentheses) evaluation order.
-2. The numeric result is guaranteed to be exact, as no implicit under-/overflows happen.
+However, we believe this semantic is unproblematic (and even desirable) in practice:
+1. The numeric result is guaranteed to be exact, as no implicit under-/overflows happen.
+2. The [arithmetic rules](https://github.com/Minres/CoreDSL/wiki/Expressions#arithmetic-type-rules) uniquely define the result types and required conversions for any (either implicit, or explicit through parentheses) evaluation order.
 3. The compiler's ability to reassociate such expression trees remains unimpaired.
 
