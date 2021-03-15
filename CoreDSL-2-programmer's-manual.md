@@ -34,6 +34,8 @@ The current specification of the C language shall provide fall-back rules for an
 
 [Attributes](https://github.com/Minres/CoreDSL/wiki/Attributes)
 
+[Rationale](https://github.com/Minres/CoreDSL/wiki/Rationale) for certain design decisions
+
 # Examples
 
 **RISC-V**:
