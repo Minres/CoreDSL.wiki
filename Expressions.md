@@ -1,7 +1,8 @@
 ## General
 
 CoreDSL 2 inherits the expression syntax and operator precedence from the C language.
-Below, we introduce new operators and adapt the type rules for the arbitrary-precision integer types.
+Below, we introduce new operators and adapt the type rules for the arbitrary-precision integer (APInt) types.
+Note the discussion of the effects on the [associativity](https://github.com/Minres/CoreDSL/wiki/Rationale#associativity-in-the-context-of-arbitrary-precision-integer-operations) of APInt arithmetic.
 
 ## New operators
 
