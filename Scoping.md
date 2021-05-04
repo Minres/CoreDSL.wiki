@@ -1,11 +1,12 @@
+## Instruction sets
 CoreDSL 2 defines the following three types of scopes:
-* _ISA scope_: Contains parameters, registers and address spaces declared in the `architectural_state` section as well as functions declared in the `functions` section. The ISA scope is nested in the ISA scope of the extended `InstructionSet`, if applicable.
+* _ISA scope_: Contains parameters, registers and address spaces declared in the `architectural_state` section as well as functions declared in the `functions` section. The ISA scope of an `InstructionSet` is nested in the ISA scope of the extended `InstructionSet`, if applicable. 
 * _instruction/function scope_: Contains the named bitfields in the encoding specification (instructions) respectively the formal arguments (functions), and is nested in the ISA scope.
 * _block scopes_: Contain local variable declarations. Block scopes are nested according to the usual C rules and the control structure of the `behavior` specification. The outermost block scope is nested in the surrounding instruction/function scope.
 
 The following rules apply to all scope types:
 * Every identifier can be declared at most once per scope.
-* An identifier reference binds to first declaration when traversing the scope hierarchy outwards. This implies that local declaration may shadow more global ones.
+* An identifier reference binds to the first declaration that is encountered when traversing the scope hierarchy outwards. This implies that local declaration may shadow more global ones.
 * Inside a particular scope, only declarations occurring before (according to the source code order) are visible.
 
 **Example**
@@ -54,37 +55,30 @@ InstructionSet B extends A {
 }
 ```
 
+## Core definitions
+`CoreDef`s imply an ISA scope as described above. However, as the `provides` clause can reference an arbitrary number of `InstructionSet`s, there is no single super scope it could be nested in. Instead, we walk the `provides` clause from left to right, put each individual ISA scope hierarchy on an imaginary stack, and remove duplicate scopes. The example below illustrates the procedure for the definition of a core supporting various RISC-V extensions.
+```
+                                                            │      ┌──────┐      │    ┌──────┐
+                                                            │      │RVBase│      │    │RVBase│
+                                                            │      ├──────┤      │    ├──────┤
+                                                            │      │RV32I │      │    │RV32I │
+                      ┌───────────────────────────────┐     │      ├──────┤      │    ├──────┤
+                      │     InstructionSet RVBase     │     │      │RVBase│      │    │RV32M │
+                      └───┬───────────┬───────────┬───┘     │      ├──────┤      │    ├──────┤
+                          │extends    │extends    │extends  │      │RV32M │      │    │RV32C │
+                      ┌───┴───┐   ┌───┴───┐   ┌───┴───┐     │      ├──────┤      │    ├──────┤
+                      │ RV32I │   │ RV32M │   │ RV32C │     │      │RVBase│      │    │MyCore│
+┌──────────────┐      └───┬───┘   └───┬───┘   └───┬───┘     │      ├──────┤      │    └──────┘
+│CoreDef MyCore│provides                                    │      │RV32C │      │
+│              │─ ─ ─ ─ ─ ┴ ─ ─ ─ ─ ─ ┴ ─ ─ ─ ─ ─ ┘         │      ├──────┤      │
+│              │                                            │      │MyCore│      │
+└──────────────┘                                            │      └──────┘      │
+                            (a)                             │        (b)         │      (c)
+         core providing multiple RISC-V extensions          │  linearised stack  │  deduplicated
+                                                            │     of scopes      │     stack
+```
 
 
-```
-                      ┌───────────────────────────────┐
-                      │     InstructionSet RVBase     │
-                      └───┬───────────┬───────────┬───┘
-                          │extends    │extends    │extends
-                      ┌───┴───┐   ┌───┴───┐   ┌───┴───┐
-                      │ RV32I │   │ RV32M │   │ RV32C │
-┌──────────────┐      └───┬───┘   └───┬───┘   └───┬───┘
-│CoreDef MyCore│provides
-│              │─ ─ ─ ─ ─ ┴ ─ ─ ─ ─ ─ ┴ ─ ─ ─ ─ ─ ┘
-│              │
-└──────────────┘
-```
-
-```
-┌──────┐          ┌──────┐
-│RVBase│          │RVBase│
-├──────┤   ===>   ├──────┤
-│RV32I │          │RV32I │
-├──────┤          ├──────┤
-│RVBase│          │RV32M │
-├──────┤          ├──────┤
-│RV32M │          │RV32C │
-├──────┤          └──────┘
-│RVBase│
-├──────┤
-│RV32C │
-└──────┘
-```
 
 - How to elaborate implementation parameters
 - Semantics of `extends` and `provides`
