@@ -77,3 +77,6 @@ InstructionSet B extends A {
          core providing multiple RISC-V extensions          │  linearised stack  │  deduplicated
                                                             │     of scopes      │     stack
 ```
+
+### Composition of architectural state
+The effective architectural state for a core definition is equivalent to the entities visible in the `CoreDef`'s ISA scope, according to the scoping rules presented above.
