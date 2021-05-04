@@ -67,10 +67,11 @@ InstructionSet A           { architectural_state { int XLEN;  } }
 InstructionSet B extends A { architectural_state { XLEN = 32; } }
 InstructionSet C extends A { architectural_state { XLEN = 16; } }
 
-CoreDef V provides A       { architectural_state { XLEN = 42; } } // OK
-CoreDef U provides A, B    { }                                    // OK
+CoreDef R provides A       { }                                    // ERROR: missing definition
+CoreDef S provides A       { architectural_state { XLEN = 17; } } // OK
+CoreDef T provides A, B    { }                                    // OK
 CoreDef U provides A, B    { architectural_state { XLEN = 32; } } // OK
-CoreDef U provides A, C    { architectural_state { XLEN = 32; } } // ERROR: conflicting definitions
+CoreDef V provides A, C    { architectural_state { XLEN = 32; } } // ERROR: conflicting definitions
 CoreDef W provides A, B, C { }                                    // ERROR: conflicting definitions
 ```
 
