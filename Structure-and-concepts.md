@@ -39,7 +39,7 @@ The `CoreDef` construct models a processor core conforming to the given architec
 The `InstructionSet` construct allows the separation of instruction set definition and core definition.
 Hence, by referencing it in the optional `provides` clause, the same instruction set definition can be reused in multiple core definitions.
 Instruction sets may be organised hierarchically: An instruction set may `extend` a previously defined super instruction set, inheriting its architectural state, functions and instructions.
-The semantics of the `provides`- and `extends`-clauses are defined in detail in [Scoping](https://github.com/Minres/CoreDSL/wiki/Scoping).
+The effective architectural state for a core definition is equivalent to the entities visible in the `CoreDef`'s ISA scope, according to the [scoping rules](https://github.com/Minres/CoreDSL/wiki/Scoping).
 
 ## Architectural state
 
@@ -49,17 +49,27 @@ In all forms, optional [attributes](https://github.com/Minres/CoreDSL/wiki/Attri
 ### Implementation parameters
 
 Simple variable declarations yield *implementation parameters*.
-They may be initialised at the declaration site, or assigned in another `architectural_state` section.
-A numerical value must be uniquely determinable for each core definition, after considering all instruction sets listed in the `provides` clause, and the core definition's own architectural state definitions.
-See [Scoping](https://github.com/Minres/CoreDSL/wiki/Scoping) for details.
+They may be initialised at the declaration site, or assigned in the same or another `architectural_state` section.
 ```
 ArchStateItem ::= TypeSpecifier? ID ('=' ConstantExpression)? Attribute* ';'
 ```
 **Examples**
 ```
-unsigned int XLEN;
-unsigned int REG_LEN = 32;
+int XLEN;
+int REG_LEN = 32;
 XLEN = 32;
+```
+For each parameter that is [visible](https://github.com/Minres/CoreDSL/wiki/Scoping) in a `CoreDef`, a CoreDSL 2 frontend must be able to evaluate all assignments to a unique value at compile time:
+```
+InstructionSet A { architectural_state { int XLEN; } }
+InstructionSet B extends A { architectural_state { XLEN = 32; } }
+InstructionSet C extends A { architectural_state { XLEN = 16; } }
+
+CoreDef V provides A { architectural_state { XLEN = 42; } }    // OK
+CoreDef U provides A, B { }                                    // OK
+CoreDef U provides A, B { architectural_state { XLEN = 32; } } // OK
+CoreDef U provides A, C { architectural_state { XLEN = 32; } } // ERROR: conflicting definitions for XLEN
+CoreDef W provides A, B, C { }                                 // ERROR: conflicting definitions for XLEN
 ```
 
 ### Registers
