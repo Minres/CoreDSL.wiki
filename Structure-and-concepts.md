@@ -63,15 +63,15 @@ XLEN = 32;
 
 For each parameter that is [visible](https://github.com/Minres/CoreDSL/wiki/Scoping) in a `CoreDef`, a CoreDSL 2 frontend must be able to evaluate all assignments to a unique value at compile time:
 ```
-InstructionSet A { architectural_state { int XLEN; } }
+InstructionSet A           { architectural_state { int XLEN;  } }
 InstructionSet B extends A { architectural_state { XLEN = 32; } }
 InstructionSet C extends A { architectural_state { XLEN = 16; } }
 
-CoreDef V provides A { architectural_state { XLEN = 42; } }    // OK
-CoreDef U provides A, B { }                                    // OK
-CoreDef U provides A, B { architectural_state { XLEN = 32; } } // OK
-CoreDef U provides A, C { architectural_state { XLEN = 32; } } // ERROR: conflicting definitions for XLEN
-CoreDef W provides A, B, C { }                                 // ERROR: conflicting definitions for XLEN
+CoreDef V provides A       { architectural_state { XLEN = 42; } } // OK
+CoreDef U provides A, B    { }                                    // OK
+CoreDef U provides A, B    { architectural_state { XLEN = 32; } } // OK
+CoreDef U provides A, C    { architectural_state { XLEN = 32; } } // ERROR: conflicting definitions for XLEN
+CoreDef W provides A, B, C { }                                    // ERROR: conflicting definitions for XLEN
 ```
 
 ### Registers
