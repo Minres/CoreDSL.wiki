@@ -70,8 +70,8 @@ InstructionSet C extends A { architectural_state { XLEN = 16; } }
 CoreDef V provides A       { architectural_state { XLEN = 42; } } // OK
 CoreDef U provides A, B    { }                                    // OK
 CoreDef U provides A, B    { architectural_state { XLEN = 32; } } // OK
-CoreDef U provides A, C    { architectural_state { XLEN = 32; } } // ERROR: conflicting definitions for XLEN
-CoreDef W provides A, B, C { }                                    // ERROR: conflicting definitions for XLEN
+CoreDef U provides A, C    { architectural_state { XLEN = 32; } } // ERROR: conflicting definitions
+CoreDef W provides A, B, C { }                                    // ERROR: conflicting definitions
 ```
 
 ### Registers
