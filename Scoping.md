@@ -1,3 +1,14 @@
+CoreDSL 2 defines the following three types of scopes:
+* _ISA scope_: Contains parameters, registers and address spaces declared in the `architectural_state` section as well as functions declared in the `functions` section. The ISA scope is nested in the ISA scope of the extended `InstructionSet`, if applicable.
+* _instruction/function scope_: Contains the named bitfields in the encoding specification (instructions) respectively the formal arguments (functions), and is nested in the ISA scope.
+* _block scopes_: Contain local variable declarations. Block scopes are nested according to the usual C rules and the control structure of the `behavior` specification. The outermost block scope is nested in the surrounding instruction/function scope.
+
+The following rules apply to all scope types:
+* Every identifier can be declared at most once per scope.
+* An identifier reference binds to first declaration when traversing the scope hierarchy outwards. This implies that local declaration may shadow more global ones.
+* Inside a particular scope, only declarations occurring before (according to the source code order) are visible.
+
+**Example**
 ```C
 InstructionSet A {
     // ISA scope: param_A, foo_A
@@ -11,9 +22,9 @@ InstructionSet A {
             behavior: 
                 // instruction scope: field_A + ISA scope
             {
-                // block scope: local_A, local_A1 + instruction scope
+                // block scope: local_A, local_A2 + instruction scope
                 int<32> local_A;
-
+                // visible here: local_A + instruction scope
                 if (field_A < 42) {
                     // nested block scope 1: local_AA + block scope
                     int<32> local_AA;
@@ -21,7 +32,8 @@ InstructionSet A {
                     // nested block scope 2: local_A + block scope
                     int<32> local_A; // shadows local_A from block scope
                 }
-                int<32> local_A1;
+                int<32> local_A2;
+                // visible here: local_A, local_A2 + instruction scope
             }
         }
     }
