@@ -60,6 +60,7 @@ int REG_LEN = 32;
 XLEN = 32;
 ```
 **Elaboration**
+
 For each parameter that is [visible](https://github.com/Minres/CoreDSL/wiki/Scoping) in a `CoreDef`, a CoreDSL 2 frontend must be able to evaluate all assignments to a unique value at compile time:
 ```
 InstructionSet A { architectural_state { int XLEN; } }
