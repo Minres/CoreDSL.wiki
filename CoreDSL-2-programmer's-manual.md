@@ -22,6 +22,8 @@ The current specification of the C language shall provide fall-back rules for an
 
 [Scoping and inheritance](https://github.com/Minres/CoreDSL/wiki/Scoping)
 
+[Composition and elobaration](https://github.com/Minres/CoreDSL/wiki/Elaboration)
+
 [Types](https://github.com/Minres/CoreDSL/wiki/Types)
 
 [Literals](https://github.com/Minres/CoreDSL/wiki/Literals)
