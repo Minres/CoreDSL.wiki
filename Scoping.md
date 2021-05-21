@@ -1,4 +1,3 @@
-## Instruction sets
 CoreDSL 2 defines the following three types of scopes:
 * _ISA scope_: Contains parameters, registers and address spaces declared in the `architectural_state` section as well as functions declared in the `functions` section.
    * The ISA scope of an `InstructionSet` is nested in the ISA scope of the `InstructionSet` referenced by the `extends` clause.
