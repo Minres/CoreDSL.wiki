@@ -8,7 +8,7 @@ CoreDSL 2 defines the following three types of scopes:
 The following rules apply to all scope types:
 * Every identifier can be declared at most once per scope.
 * An identifier reference binds to the first declaration that is encountered when traversing the scope hierarchy outwards.
-   * Given an ISA scope with multiple parents (e.g. corresponding to `CoreDef Y provides A, B, C`), the parent scopes shall be traversed in the same order as given in the `provides` clause.
+   * Given an ISA scope with multiple parents (e.g. corresponding to `CoreDef Y provides A, B, C`), the parent scopes shall be traversed in the same order as given in the `provides` clause (e.g. try to resolve an identifier first in `A`, if unsuccessful, try in `B`, and lastly try in `C`.
 * Local declarations may shadow more global ones.
 * Inside a particular scope, only declarations occurring before (according to the source code order) are visible.
 
@@ -54,6 +54,20 @@ InstructionSet B extends A {
     // ISA scope: param_B, foo_A, param_A
     architectural_state {
         int<32> param_B;
+    }
+}
+
+InstructionSet C {
+    // ISA scope: param_C
+    architectural_state {
+        int<32> param_C;
+    }
+}
+
+CoreDef Z provides B, C {
+    // ISA scope: param_Z, param_B, foo_A, param_A, param_C
+    architectural_state {
+        int<32> param_Z;
     }
 }
 ```
