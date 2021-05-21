@@ -40,8 +40,8 @@ The `InstructionSet` construct allows the separation of instruction set definiti
 Hence, by referencing it in the optional `provides` clause, the same instruction set definition can be reused in multiple core definitions.
 Instruction sets may be organised hierarchically: An instruction set may `extend` a previously defined super instruction set, inheriting its architectural state, functions and instructions.
 
-Note that the remainder of this page is a syntax-focussed overview of the available language constructs.
-In addition, a CoreDSL 2 specification is subject to the [scoping](https://github.com/Minres/CoreDSL/wiki/Scoping) (visibility of identifiers) and [elaboration](https://github.com/Minres/CoreDSL/wiki/Elaboration) (ISA composition and evaluation of parameters) rules.
+**Note** The remainder of this page is a syntax-focussed overview of the available language constructs.
+In addition, a CoreDSL 2 specification is subject to the [scoping rules](https://github.com/Minres/CoreDSL/wiki/Scoping), which determine the visibility of identifiers, as well as the [elaboration rules](https://github.com/Minres/CoreDSL/wiki/Elaboration), which introduce a recipe to compose the effective ISA of a core definition and statically evaluate its parameters.
 
 ## Architectural state
 
