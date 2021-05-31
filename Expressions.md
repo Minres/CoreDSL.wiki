@@ -122,12 +122,7 @@ unsigned<w1> u1; unsigned<w2> u2;
 | `u1 / s2` | | `signed<wr>`, *wr* = *w1* + 1 |
 
 ### Modulus
-| Expression | Conditions | Result type |
-| :--------- | :--------- | :---------- |
-| `u1 % u2` | | `unsigned<wr>`, *wr* = min(*w1*, *w2*) |
-| `s1 % s2` | | `signed<wr>`, *wr* = min(*w1*, *w2*) |
-| `s1 % u2` | | `signed<wr>`, *wr* = min(*w1*, *w2*) |
-| `u1 % s2` | | `signed<wr>`, *wr* = min(*w1*, *w2*) |
+**TODO** look-up in literature
 
 ### Bitwise AND, OR, XOR
 Let `X` be either `&`, `|` or `^.
@@ -135,8 +130,8 @@ Let `X` be either `&`, `|` or `^.
 | :--------- | :--------- | :---------- |
 | `u1 X u2` | | `unsigned<wr>`, *wr* = max(*w1*, *w2*) |
 | `s1 X s2` | | `signed<wr>`, *wr* = max(*w1*, *w2*) |
-| `s1 X u2` | | `signed<wr>`, *wr* = *w2* + 1 |
-| `u1 X s2` | | `signed<wr>`, *wr* = *w2* |
+| `s1 X u2` | | `signed<wr>`, *wr* = max(*w1*, *w2*) |
+| `u1 X s2` | | `signed<wr>`, *wr* = max(*w1*, *w2*) |
 
 ### Shift operations
 Let `X` be either `<<` or `>>`.
