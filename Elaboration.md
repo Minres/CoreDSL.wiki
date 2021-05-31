@@ -29,7 +29,7 @@ In the following situation, the effective architectural state of `MyCore` is
 │              │
 └──────────────┘
 ```
-is concatenated from the items in `A, C, B, D, E, F, MyCore`.
+the result of concatenating items in the order `A, C, B, D, E, F, MyCore`.
 
 ## Step 3: Evaluation of implementation parameters
 
