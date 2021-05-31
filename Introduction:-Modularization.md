@@ -23,7 +23,7 @@ CoreDef Core1 provides Ext_A         {} // instructions: I and J
 CoreDef Core2 provides Ext_AA, Ext_B {} // instructions: I, J, JJ and K
 ```
 
-Another modularisation feature in CoreDSL 2 is the `functions` section, as illustrated in the code below.
+Another modularization feature in CoreDSL 2 is the `functions` section, as illustrated in the code below.
 In may contain function definitions intended to be reused in multiple instructions, or, body-less function declaration marked with the `extern` keyword which are treated as implementation-specific black boxes, e.g. for raising an interrupt.
 
 ```
