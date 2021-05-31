@@ -78,22 +78,26 @@ register unsigned int X[REG_LEN];   // general-purpose register file
 
 ### Address spaces
 
-An `extern` array declaration represents an *address space* of the given type and size.
+An `extern` declaration represents an external entity, such as an I/O *port* (variable declaration) or *address space* (array declaration) of the given type.
+The optional keyword `const` expresses that the entity is read-only (w.r.t to the instruction behavior). The presence of `volatile` denotes that the value of the entity may change outside of the core definition.
 ```
-ArchStateItem ::= 'extern' TypeSpecifier ID ('[' ConstantExpression ']')? Attribute* ';'
+ArchStateItem ::= 'extern' 'const'? 'volatile'? TypeSpecifier ID ('[' ConstantExpression ']')? Attribute* ';'
 ```
 **Examples**
 ```
-extern char         MEM[1 << XLEN];
-extern unsigned int CSR[4096];
+extern                unsigned<8>         MEM[1 << XLEN]; // address space, RAM
+extern       volatile unsigned<32>        ACC[128];       // address space, peripheral accelerator device
+extern const volatile unsigned<1>         ACC_DONE;       // port, interrupt signal
+
 ```
 
 ### Aliases
 
 A declaration with an ampersand token between the type specifier and the identifier introduces an *alias*.
 The initialization is mandatory, and the initial value must reference another register or a single element of a register file or address space.
+Aliases to external entities may use the `const` and `volatile` keywords as described above. The base entity's specifiers are not inherited, meaning that the respective keywords must be repeated in the alias declaration to maintain the same semantics as the base entity. 
 ```
-ArchStateItem ::= TypeSpecifier '&' ID '=' ConstantExpression Attribute* ';'
+ArchStateItem ::= 'const'? 'volatile'? TypeSpecifier '&' ID '=' ConstantExpression Attribute* ';'
 ```
 **Example**
 ```
