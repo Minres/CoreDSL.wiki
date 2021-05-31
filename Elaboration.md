@@ -34,7 +34,7 @@ the effective architectural state of `MyCore` is the result of concatenating ite
 ## Step 3: Evaluation of implementation parameters
 
 For each parameter in the combined architectural state of a `CoreDef`, a CoreDSL 2 frontend must be able to evaluate all assignments to a unique value at compile time.
-In other words, there must either be a single assignment in the combined architectural state, or in case multiple parameter assignments exist, the expressions on their right-hand sides must evaluate to the same constant value.
+In other words, there must either be a single assignment in the combined architectural state, or in case multiple parameter assignments exist, the expressions on their right-hand sides must evaluate to the same constant value after a fix point is reached.
 
 **Example**
 ```
