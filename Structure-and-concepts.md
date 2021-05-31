@@ -38,20 +38,20 @@ Instructions    ::= 'instructions' Attribute* '{' Instruction* '}'
 The `CoreDef` construct models a processor core conforming to the given architectural description.
 The `InstructionSet` construct allows the separation of instruction set definition and core definition.
 Hence, by referencing it in the optional `provides` clause, the same instruction set definition can be reused in multiple core definitions.
-Instruction sets may be organised hierarchically: An instruction set may `extend` a previously defined super instruction set, inheriting its architectural state, functions and instructions.
+Instruction sets may be organized hierarchically: An instruction set may `extend` a previously defined super instruction set, inheriting its architectural state, functions and instructions.
 
 **Note** The remainder of this page is a syntax-focussed overview of the available language constructs.
 In addition, a CoreDSL 2 specification is subject to the [scoping rules](https://github.com/Minres/CoreDSL/wiki/Scoping), which determine the visibility of identifiers, as well as the [elaboration rules](https://github.com/Minres/CoreDSL/wiki/Elaboration), which introduce a recipe to compose the effective ISA of a core definition and statically evaluate its parameters.
 
 ## Architectural state
 
-The `architectural_state` section may contain a subset of declarations and assignments that carry a special meaning for the modelled ISA.
+The `architectural_state` section may contain a subset of declarations and assignments that carry a special meaning for the modeled ISA.
 In all forms, optional [attributes](https://github.com/Minres/CoreDSL/wiki/Attributes) can impose further constraints.
 
 ### Implementation parameters
 
 Simple variable declarations yield *implementation parameters*.
-They may be initialised at the declaration site, or assigned in the same or another `architectural_state` section.
+They may be initialized at the declaration site, or assigned in the same or another `architectural_state` section.
 ```
 ArchStateItem ::= TypeSpecifier? ID ('=' ConstantExpression)? Attribute* ';'
 ```
@@ -91,7 +91,7 @@ extern unsigned int CSR[4096];
 ### Aliases
 
 A declaration with an ampersand token between the type specifier and the identifier introduces an *alias*.
-The initialisation is mandatory, and the initial value must reference another register or a single element of a register file or address space.
+The initialization is mandatory, and the initial value must reference another register or a single element of a register file or address space.
 ```
 ArchStateItem ::= TypeSpecifier '&' ID '=' ConstantExpression Attribute* ';'
 ```
@@ -110,7 +110,7 @@ Function ::= 'extern'? TypeSpecifier ID '(' ParameterList ')' ';'
  
 ```
 The `extern` keyword marks a declaration as a *black box*.
-Its invocation and behaviour is implementation-specific.
+Its invocation and behavior is implementation-specific.
 
 ## Instructions
 
@@ -146,8 +146,6 @@ We recommend to use [Verilog-style](https://github.com/Minres/CoreDSL/wiki/Liter
 
 TODO: Eyck
 
-### Behaviour
+### Behavior
 
 The statement following the `behavior` tag expresses the instruction's (arbitrarily complex) semantic, written in the C-inspired language defined in the remainder of this specification document.
-
-TODO: Should probably switch all text to American English.
