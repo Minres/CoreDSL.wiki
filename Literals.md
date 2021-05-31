@@ -8,8 +8,6 @@ The `u`, `l` and `ll` suffixes are ignored.
 
 As `bool` is an alias for `unsigned<1>`, we define `bool false = 0, true = 1;`.
 
-**TODO** Discuss whether all literals shall be unsigned, as it is in C. We could defer the creation of negative values to the unary minus operator, whose type rules would mandate the extra sign bit when applied to an unsigned value.
-
 ### Verilog-style literals
 
 The automatic width-inference may be inconvenient in certain situations.
