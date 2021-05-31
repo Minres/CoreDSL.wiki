@@ -6,7 +6,7 @@ The effective instruction set valid for a core definition is the superset of all
 
 ## Step 2: Composition of architectural state
 
-The effective architectural state for a core definition is again the superset of architectural state items from `provide`d and local declarations. Identical declaration (same name, type, dimensions, attributes) occurring in disjoint parts of the ISA hierarchy are merged; other than that, the names of architectural state items must be unique.
+The effective architectural state for a core definition is again the superset of architectural state items from provided and local declarations. Identical declaration (same name, type, dimensions, attributes) occurring in disjoint parts of the ISA hierarchy are merged; other than that, the names of architectural state items must be unique.
 
 To enable deterministic code generation and error reporting, the composition shall occur in topological order of the ISA hierarchy, with the additional constraint that the order of the `provides` clause is honored.
 
