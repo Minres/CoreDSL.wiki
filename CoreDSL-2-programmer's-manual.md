@@ -7,7 +7,7 @@ Note that we consider supporting the generation of a *complete* core implementat
 
 [Syntax](https://github.com/Minres/CoreDSL/wiki/Introduction:-Syntax)
 
-[Modularisation](https://github.com/Minres/CoreDSL/wiki/Introduction:-Modularisation)
+[Modularization](https://github.com/Minres/CoreDSL/wiki/Introduction:-Modularization)
 
 [Arithmetic and type conversion rules](https://github.com/Minres/CoreDSL/wiki/Introduction:-Arithmetic-and-type-conversion-rules)
 
