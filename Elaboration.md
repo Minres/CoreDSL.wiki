@@ -1,10 +1,17 @@
 Each core definition undergoes an elaboration phase in which the combined architectural state and instruction set is determined.
 
-## Step 1: Union of contributing instruction sets
+## Step 1: Union of instruction sets
 
-For a given `CoreDef`, the contributing instruction sets are linearised... TODO: find a concise algorithmic description of what we want.
+The effective instruction set valid for a core definition is the superset of all `provide`d instruction sets and the `CoreDef`'s instruction definitions. All **instruction names and encodings must be unique** (i.e. CoreDSL 2 does not allow redefinition of instructions).
+
+## Step 2: Composition of architectural state
+
+The effective architectural state for a core definition is again the superset of architectural state items from `provide`d and local declarations. Identical declaration (same name, type, dimensions, attributes) occurring in disjoint parts of the ISA hierarchy are merged; other than that, the names of architectural state items must be unique.
+
+To enable deterministic code generation and error reporting, the composition shall occur in topological order of the ISA hierarchy, with the additional constraint that the order of the `provides` clause is honored.
 
 **Example**
+In the following situation, the effective architectural state of `MyCore` is
 ```
                       ┌───────────────────┐
                       │ InstructionSet A  │
@@ -22,13 +29,9 @@ For a given `CoreDef`, the contributing instruction sets are linearised... TODO:
 │              │
 └──────────────┘
 ```
-is linearised to `A, C, B, D, E, F, MyCore`.
+is concatenated from the items in `A, C, B, D, E, F, MyCore`.
 
-The combined architectural state and instruction set then are the result of concatenating the respective elements from each contributing instruction set (and the `CoreDef`'s own definitions) in the order specified above.
-
-We require that **all instructions and architectural state items must be identified by unique names**, in order to preclude redeclarations of entities.
-
-## Step 2: Evaluation of implementation parameters
+## Step 3: Evaluation of implementation parameters
 
 For each parameter in the combined architectural state of a `CoreDef`, a CoreDSL 2 frontend must be able to evaluate all assignments to a unique value at compile time.
 In other words, there must either be a single assignment in the combined architectural state, or in case multiple parameter assignments exist, the expressions on their right-hand sides must evaluate to the same constant value.
