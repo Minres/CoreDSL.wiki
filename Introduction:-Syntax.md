@@ -2,7 +2,7 @@ The code below shows the CoreDSL2 description of a simple core implementing a su
 
 The top-level entity, modelling a processor core, is the `CoreDef`.
 It is split into several, optional sections.
-In this example, only the `architectural_state` (declarations of constants, registers and address spaces) and `instructions` (definitions of instruction encoding and behaviour) sections are used.
+In this example, only the `architectural_state` (declarations of constants, registers and address spaces) and `instructions` (definitions of instruction encoding and behavior) sections are used.
 
 In general, the syntax follows the conventions of the C/C++ language family.
 The manipulation of non-byte-sized data is common in the specification of instruction semantics, hence, we support arbitrary-precision integer types (with an explicit width specification in bits, e.g. `unsigned<XLEN>`), bit literals (`3'b010`), and bit-level operators such as bit ranges (`[4:0]`) and concatenation (`::`).
