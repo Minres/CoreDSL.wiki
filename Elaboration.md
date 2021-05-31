@@ -2,7 +2,7 @@ Each core definition undergoes an elaboration phase in which the combined archit
 
 ## Step 1: Union of instruction sets
 
-The effective instruction set valid for a core definition is the superset of all `provide`d instruction sets and the `CoreDef`'s instruction definitions. All **instruction names and encodings must be unique** (i.e. CoreDSL 2 does not allow redefinition of instructions).
+The effective instruction set valid for a core definition is the superset of all provided instruction sets and the `CoreDef`'s instruction definitions. All **instruction names and encodings must be unique** (i.e. CoreDSL 2 does not allow redefinition of instructions).
 
 ## Step 2: Composition of architectural state
 
