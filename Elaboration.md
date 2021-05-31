@@ -11,7 +11,7 @@ The effective architectural state for a core definition is again the superset of
 To enable deterministic code generation and error reporting, the composition shall occur in topological order of the ISA hierarchy, with the additional constraint that the order of the `provides` clause is honored.
 
 **Example**
-In the following situation, the effective architectural state of `MyCore` is
+In the following situation,
 ```
                       ┌───────────────────┐
                       │ InstructionSet A  │
@@ -29,7 +29,7 @@ In the following situation, the effective architectural state of `MyCore` is
 │              │
 └──────────────┘
 ```
-the result of concatenating items in the order `A, C, B, D, E, F, MyCore`.
+the effective architectural state of `MyCore` is the result of concatenating items in the order `A, C, B, D, E, F, MyCore`.
 
 ## Step 3: Evaluation of implementation parameters
 
