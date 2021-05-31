@@ -87,7 +87,7 @@ ArchStateItem ::= 'extern' 'const'? 'volatile'? TypeSpecifier
 **Examples**
 ```
 extern                unsigned<8>         MEM[1 << XLEN]; // address space, RAM
-extern       volatile unsigned<32>        ACC[128];       // address space, peripheral accelerator device
+extern       volatile unsigned<32>        ACC[128];       // address space, peripheral device
 extern const volatile unsigned<1>         ACC_DONE;       // port, interrupt signal
 
 ```
