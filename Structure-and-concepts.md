@@ -153,34 +153,28 @@ We recommend to use [Verilog-style](https://github.com/Minres/CoreDSL/wiki/Liter
 
 ### Disassembler format
 
-Purpose if this statement is to define how argument list of the disassembly statement is to be generated. It follows the format string syntax of the [fmt library](https://fmt.dev/latest/syntax.html#syntax) with some minor extensions. A similar format specification is used by the Python string format() function. The [arg_id identifiers](https://fmt.dev/latest/syntax.html#grammar-token-arg_id) are automatically derived from the EncodingField names. E.g. in
+The purpose if this statement is to define the textual format of the instruction's argument list when disassembling the binary instruction word. It follows the format string syntax of the [fmt library](https://fmt.dev/latest/syntax.html#syntax) with some minor extensions. A similar format specification is used by the Python string format() function. The [arg_id identifiers](https://fmt.dev/latest/syntax.html#grammar-token-arg_id) are automatically derived from the named encoding fields (see above), e.g. in
+```
+encoding: b0010100 :: rs2[4:0] :: rs1[4:0] :: b001 :: rd[4:0] :: b1010011;
+args_disass: "f{rd}, f{rs1}, f{rs2}";
+```
+`{rd}` is replaced by the value of the named `EncodingField` "rd". All format specifier can be used:
+```
+encoding: imm[31:12]s :: ...;
+args_disass: "{imm:#08x}";
+```
+formats the value of the `EncodingField` "imm" as an 8-digit hex value with leading zeros in alternate form (with leading `0x`).
+
+As an extension to the fmt syntax, the arg_id identifier can take the form of a function:
 
 ```
-            encoding: b0010100 :: rs2[4:0] :: rs1[4:0] :: b001 :: rd[4:0] :: b1010011;
-            args_disass:"f{rd}, f{rs1}, f{rs2}";
+args_disass: "{name(rd)}, {name(rs1)}, {name(rs2)}";
 ```
-
-`{rd}` is replaced by the value of the named EncodingField rd. All format specifier can be used:
+in this case a lookup function is being used to generate the string value to be printed. All fmt modifiers can be used here as well. This allows to specify alias names as given in the `architectural_state` section. The arguments to this function can also be simple arithmetic expressions like addition or subtraction to calculate offsets in the EncodingField value:
 
 ```
-            encoding: imm[31:12]s :: ...;
-            args_disass: "{imm:#08x}";
+args_disass: "{name(rd+8)}";
 ```
-
-formats the value of the EncodingField imm as 8 digit hex value with leading zeros in alternate form (with leading 0x).
-
-As an extension to the fmt syntax the arg_id identifier can take the form of a function:
-
-```
-            args_disass:"{name(rd)}, {name(rs1)}, {name(rs2)}";
-```
-
-in this case a lookup function is being used to generate the string value to be printed. All fmt modifiers can be used here as well. This allows to specify alias names as given in the archtectural_state part. The arguments to this function can also be simple arithmetic expressions like addition or subtraction to calculate offsets in the EncodingField value:
-
-```
-            args_disass:"{name(rd+8)}";
-```
-
 
 ### Behavior
 
