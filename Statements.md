@@ -1,11 +1,11 @@
 ## General
 
-CoreDSL 2 supports all standard C constructs:
+CoreDSL 2 supports the following standard C constructs:
 - Branches: `if` / `else`, `switch` / `case` / `default`
 - Loops: `for` / `while` / `do`...`while`
-- Jumps: `continue` / `break` / `goto`
+- Jumps: `continue` / `break`
 
-However, function recursion and irreducible control flow are prohibited.
+Function recursion and irreducible control flow are prohibited.
 
 ## Spawn keyword
 
