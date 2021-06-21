@@ -6,7 +6,7 @@ In this example, only the `architectural_state` (definition of [implementation p
 
 In general, the syntax follows the conventions of the C/C++ language family.
 The manipulation of non-byte-sized data is common in the specification of instruction semantics, hence, we support [arbitrary-precision integer types](https://github.com/Minres/CoreDSL/wiki/Types) (with an explicit width specification in bits, e.g. `unsigned<XLEN>`), bit [literals](https://github.com/Minres/CoreDSL/wiki/Literals) (`3'b010`), and bit-level [operators](https://github.com/Minres/CoreDSL/wiki/Expressions) such as bit ranges (`[4:0]`) and concatenation (`::`).
-We borrow C++'s attribute notation to augment declarations and instructions with additional information, e.g. marking a register as the core's program counter with the attribute `[[is_pc]]`.
+We borrow C++'s attribute notation to augment declarations and instructions with additional information, e.g. marking a register as the core's program counter with the [attribute](https://github.com/Minres/CoreDSL/wiki/Attributes) `[[is_pc]]`.
 
 ```
 CoreDef My32bitRISCVCore {
