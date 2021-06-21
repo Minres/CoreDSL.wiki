@@ -1,4 +1,4 @@
-Despite the syntactic similarity, CoreDSL 2 uses different integer arithmetic semantics than the C language, inspired by the arbitrary-precision (AP) integer types common in HLS environments.
+Despite the syntactic similarity, CoreDSL 2 uses different [integer arithmetic semantics](https://github.com/Minres/CoreDSL/wiki/Expressions#arithmetic-type-rules) than the C language, inspired by the arbitrary-precision (AP) integer types common in HLS environments.
 The basic idea is that operations *never implicitly loose precision or sign-information*.
 For example, the result of an addition of a signed value with 5 bits and and an unsigned value with 5 bits will be signed and 7 bits wide.
 
