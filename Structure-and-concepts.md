@@ -41,7 +41,7 @@ Hence, by referencing it in the optional `provides` clause, the same instruction
 Instruction sets may be organized hierarchically: An instruction set may `extend` a previously defined super instruction set, inheriting its architectural state, functions and instructions.
 
 **Note** The remainder of this page is a syntax-focussed overview of the available language constructs.
-In addition, a CoreDSL 2 specification is subject to the [scoping rules](https://github.com/Minres/CoreDSL/wiki/Scoping), which determine the visibility of identifiers, as well as the [elaboration rules](https://github.com/Minres/CoreDSL/wiki/Elaboration), which introduce a recipe to compose the effective ISA of a core definition and statically evaluate its parameters.
+In addition, a CoreDSL 2 implementation must adhere to the [scoping rules](https://github.com/Minres/CoreDSL/wiki/Scoping), which determine the visibility of identifiers, as well as the [elaboration rules](https://github.com/Minres/CoreDSL/wiki/Elaboration), which introduce a recipe to compose the effective ISA of a core definition and statically evaluate its parameters.
 
 ## Architectural state
 
