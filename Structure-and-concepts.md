@@ -75,8 +75,8 @@ ArchStateItem ::= 'register' TypeSpecifier ID '[' ConstantExpression ']' Attribu
 ```
 **Examples**
 ```
-register unsigned int PC [[is_pc]]; // program counter
-register unsigned int X[REG_LEN];   // general-purpose register file
+register unsigned int PC [[is_pc]] = 0; // program counter with reset value
+register unsigned int X[REG_LEN];       // general-purpose register file
 ```
 
 ### Assignments
