@@ -22,15 +22,15 @@ Import          ::= 'import' STRING ';'
 ```
 
 A core description contains an arbitrary number of *instruction sets* and/or *core definitions*.
-Both entities are structured into *sections*, describing *architectural state*, internal and external *functions*, and *instructions*.
+Both entities are structured into *sections*, describing *architectural state*, internal and external *functions*, and *instructions*, and can be annotated with [attributes](https://github.com/Minres/CoreDSL/wiki/Attributes#instruction-set-attributes).
 Additional sections may be added in the future versions of the language.
 ```
-InstructionSet  ::= 'InstructionSet' ID ('extends' ID)? '{' Sections '}'
-CoreDefinition  ::= 'CoreDef' ID ('provides' ID (',' ID)*)? '{' Sections '}'
+InstructionSet  ::= 'InstructionSet' ID ('extends' ID)? Attribute* '{' Sections '}'
+CoreDefinition  ::= 'CoreDef' ID ('provides' ID (',' ID)*)? Attribute* '{' Sections '}'
 Sections        ::= @(ArchState? Functions? Instructions?)
 ArchState       ::= 'architectural_state' '{' ArchStateItem* '}'
 Functions       ::= 'functions' '{' Function* '}'
-Instructions    ::= 'instructions' Attribute* '{' Instruction* '}'
+Instructions    ::= 'instructions' '{' Instruction* '}'
 ```
 
 ## CoreDef and InstructionSet
