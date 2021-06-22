@@ -48,10 +48,12 @@ In addition, a CoreDSL 2 implementation must adhere to the [scoping rules](https
 The `architectural_state` section may contain a subset of declarations and assignments that carry a special meaning for the modeled ISA.
 In all forms, optional [attributes](https://github.com/Minres/CoreDSL/wiki/Attributes) can impose further constraints.
 
+A *constant expression* shall be comprised exclusively of literals and implementation parameters.
+
 ### Implementation parameters
 
 Simple variable declarations yield *implementation parameters*.
-They may be initialized at the declaration site, or assigned in the same or another `architectural_state` section.
+The parameter may be initialized at the declaration site.
 ```
 ArchStateItem ::= TypeSpecifier? ID ('=' ConstantExpression)? Attribute* ';'
 ```
@@ -59,21 +61,35 @@ ArchStateItem ::= TypeSpecifier? ID ('=' ConstantExpression)? Attribute* ';'
 ```
 int XLEN;
 int REG_LEN = 32;
-XLEN = 32;
 ```
 
 ### Registers
 
 A variable declaration with the `register` keyword defines a single, architectural *register*.
+An optional initializer must be a constant expression and is used as the register's reset value.
 If an array-like dimension specification is present, a *register file* is declared.
-The dimension must be a constant expression comprised exclusively of literals and implementation parameters.
+The dimension must be a constant expression.
 ```
-ArchStateItem ::= 'register' TypeSpecifier ID ('[' ConstantExpression ']')? Attribute* ';'
+ArchStateItem ::= 'register' TypeSpecifier ID Attribute* ('=' ConstantExpression)? ';'
+ArchStateItem ::= 'register' TypeSpecifier ID '[' ConstantExpression ']' Attribute* ';'
 ```
 **Examples**
 ```
 register unsigned int PC [[is_pc]]; // program counter
 register unsigned int X[REG_LEN];   // general-purpose register file
+```
+
+### Assignments
+
+Architectural state sections can additionally contain assignment statements to implementation parameters and registers, following the same semantics as the optional initializers at the declaration sites.
+The [elaboration](https://github.com/Minres/CoreDSL/wiki/Elaboration) rules define the evaluation strategy in case multiple assignments to the same parameter/register are present.
+```
+ArchStateItem ::= ID ('[' ConstantExpression ']') '=' ConstantExpression ';'
+```
+**Examples**
+```
+XLEN = 16;
+X[0] = 0;
 ```
 
 ### Address spaces
