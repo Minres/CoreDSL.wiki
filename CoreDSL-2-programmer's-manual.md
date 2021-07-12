@@ -41,11 +41,11 @@ The current specification of the C language shall provide fall-back rules for an
 # Examples
 
 **RISC-V**:
-[Base](https://github.com/Minres/RISCV_ISA_CoreDSL/blob/feature/core_dsl_2.0/RISCVBase.core_desc)
-[RV32I](https://github.com/Minres/RISCV_ISA_CoreDSL/blob/feature/core_dsl_2.0/RV32I.core_desc)
-[RV64I](https://github.com/Minres/RISCV_ISA_CoreDSL/blob/feature/core_dsl_2.0/RV64I.core_desc)
-[A](https://github.com/Minres/RISCV_ISA_CoreDSL/blob/feature/core_dsl_2.0/RVA.core_desc)
-[C](https://github.com/Minres/RISCV_ISA_CoreDSL/blob/feature/core_dsl_2.0/RVC.core_desc)
-[D](https://github.com/Minres/RISCV_ISA_CoreDSL/blob/feature/core_dsl_2.0/RVD.core_desc)
-[F](https://github.com/Minres/RISCV_ISA_CoreDSL/blob/feature/core_dsl_2.0/RVF.core_desc)
-[M](https://github.com/Minres/RISCV_ISA_CoreDSL/blob/feature/core_dsl_2.0/RVA.core_desc)
+[Base](https://github.com/Minres/RISCV_ISA_CoreDSL/blob/master/RISCVBase.core_desc)
+[RV32I](https://github.com/Minres/RISCV_ISA_CoreDSL/blob/master/RV32I.core_desc)
+[RV64I](https://github.com/Minres/RISCV_ISA_CoreDSL/blob/master/RV64I.core_desc)
+[A](https://github.com/Minres/RISCV_ISA_CoreDSL/blob/master/RVA.core_desc)
+[C](https://github.com/Minres/RISCV_ISA_CoreDSL/blob/master/RVC.core_desc)
+[D](https://github.com/Minres/RISCV_ISA_CoreDSL/blob/master/RVD.core_desc)
+[F](https://github.com/Minres/RISCV_ISA_CoreDSL/blob/master/RVF.core_desc)
+[M](https://github.com/Minres/RISCV_ISA_CoreDSL/blob/master/RVA.core_desc)
