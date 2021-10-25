@@ -148,7 +148,7 @@ Instruction   ::= ID Attribute* '{'
                   '}'
 ```
 After the instruction name, optional [attributes](https://github.com/Minres/CoreDSL/wiki/Attributes) may be present.
-Attributes annotated to `instructions` section have the same effect as attaching the given attribute to all enclosed instructions.
+Adding attributes to the `instructions` section is equivalent to attaching them to all enclosed instructions.
 
 The instruction body is organised into tagged components.
 
