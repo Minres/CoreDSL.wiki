@@ -1,6 +1,6 @@
 The code below shows the CoreDSL2 description of a simple core implementing a subset of the RISC-V base ISA, shortened here for the purpose of highlighting the basic concepts used in the language.
 
-The top-level entity, modelling a processor core, is the `CoreDef`.
+The top-level entity, modelling a processor core, is the `Core`.
 It is split into several, optional sections.
 In this example, only the `architectural_state` (definition of [implementation parameters](https://github.com/Minres/CoreDSL/wiki/Structure-and-concepts#implementation-parameters), declarations of [registers](https://github.com/Minres/CoreDSL/wiki/Structure-and-concepts#registers) and [address spaces](https://github.com/Minres/CoreDSL/wiki/Structure-and-concepts#address-spaces)) and `instructions` (definitions of [instruction encoding](https://github.com/Minres/CoreDSL/wiki/Structure-and-concepts#encoding) and [behavior](https://github.com/Minres/CoreDSL/wiki/Structure-and-concepts#behavior)) sections are used.
 Core definitions may also contain a [`functions`](https://github.com/Minres/CoreDSL/wiki/Structure-and-concepts#functions) section that encapsulates utility or blackbox functionality (not shown here).
@@ -10,7 +10,7 @@ The manipulation of non-byte-sized data is common in the specification of instru
 We borrow C++'s attribute notation to augment declarations and instructions with additional information, e.g. marking a register as the core's program counter with the [attribute](https://github.com/Minres/CoreDSL/wiki/Attributes) `[[is_pc]]`.
 
 ```
-CoreDef My32bitRISCVCore {
+Core My32bitRISCVCore {
   architectural_state {
              unsigned int    REG_LEN = 32;  // implementation parameter
              unsigned int    XLEN = 32;     // implementation parameter
