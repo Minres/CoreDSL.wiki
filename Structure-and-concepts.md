@@ -22,20 +22,20 @@ Import          ::= 'import' STRING ';'
 ```
 
 A core description contains an arbitrary number of *instruction sets* and/or *core definitions*.
-Both entities are structured into *sections*, describing *architectural state*, internal and external *functions*, and *instructions*, and can be annotated with [attributes](https://github.com/Minres/CoreDSL/wiki/Attributes#instruction-set-attributes).
+Both entities are structured into *sections*, describing *architectural state*, internal and external *functions*, and *instructions*.
 Additional sections may be added in the future versions of the language.
 ```
-InstructionSet  ::= 'InstructionSet' ID ('extends' ID)? Attribute* '{' Sections '}'
-CoreDefinition  ::= 'CoreDef' ID ('provides' ID (',' ID)*)? Attribute* '{' Sections '}'
+InstructionSet  ::= 'InstructionSet' ID ('extends' ID)? '{' Sections '}'
+CoreDefinition  ::= 'Core' ID ('provides' ID (',' ID)*)? '{' Sections '}'
 Sections        ::= @(ArchState? Functions? Instructions?)
 ArchState       ::= 'architectural_state' '{' ArchStateItem* '}'
 Functions       ::= 'functions' '{' Function* '}'
-Instructions    ::= 'instructions' '{' Instruction* '}'
+Instructions    ::= 'instructions' Attribute* '{' Instruction* '}'
 ```
 
 ## Core and InstructionSet
 
-The `CoreDef` construct models a processor core conforming to the given architectural description.
+The `Core` construct models a processor core conforming to the given architectural description.
 The `InstructionSet` construct allows the separation of instruction set definition and core definition.
 Hence, by referencing it in the optional `provides` clause, the same instruction set definition can be reused in multiple core definitions.
 Instruction sets may be organized hierarchically: An instruction set may `extend` a previously defined super instruction set, inheriting its architectural state, functions and instructions.
@@ -148,6 +148,8 @@ Instruction   ::= ID Attribute* '{'
                   '}'
 ```
 After the instruction name, optional [attributes](https://github.com/Minres/CoreDSL/wiki/Attributes) may be present.
+Attributes annotated to `instructions` section have the same effect as attaching the given attribute to all enclosed instructions.
+
 The instruction body is organised into tagged components.
 
 ### Encoding
