@@ -1,4 +1,4 @@
-CoreDSL 2 allows the separation of the core definition from the supported ISA through the [`InstructionSet`](https://github.com/Minres/CoreDSL/wiki/Structure-and-concepts#coredef-and-instructionset) entity, as shown below.
+CoreDSL 2 allows the separation of the core definition from the supported ISA through the [`InstructionSet`](https://github.com/Minres/CoreDSL/wiki/Structure-and-concepts#core-and-instructionset) entity, as shown below.
 An `InstructionSet` may contain the same sections as a [`Core`](https://github.com/Minres/CoreDSL/wiki/Structure-and-concepts#core-and-instructionset), but can also inherit the contents of another `InstructionSet`.
 A `Core` then references a list of supported instruction sets after the `provides` keyword.
 Core and instruction set definitions may be distributed across several files, enabled by a simple `import` mechanism.
