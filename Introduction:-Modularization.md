@@ -1,6 +1,6 @@
 CoreDSL 2 allows the separation of the core definition from the supported ISA through the [`InstructionSet`](https://github.com/Minres/CoreDSL/wiki/Structure-and-concepts#coredef-and-instructionset) entity, as shown below.
-An `InstructionSet` may contain the same sections as a [`CoreDef`](https://github.com/Minres/CoreDSL/wiki/Structure-and-concepts#coredef-and-instructionset), but can also inherit the contents of another `InstructionSet`.
-A `CoreDef` then references a list of supported instruction sets after the `provides` keyword.
+An `InstructionSet` may contain the same sections as a [`Core`](https://github.com/Minres/CoreDSL/wiki/Structure-and-concepts#core-and-instructionset), but can also inherit the contents of another `InstructionSet`.
+A `Core` then references a list of supported instruction sets after the `provides` keyword.
 Core and instruction set definitions may be distributed across several files, enabled by a simple `import` mechanism.
 
 ```
@@ -19,8 +19,8 @@ InstructionSet Ext_A  extends BaseISA { instructions { J  { /*...*/ } } }
 InstructionSet Ext_AA extends Ext_A   { instructions { JJ { /*...*/ } } }
 InstructionSet Ext_A  extends BaseISA { instructions { K  { /*...*/ } } }
 
-CoreDef Core1 provides Ext_A         {} // instructions: I and J
-CoreDef Core2 provides Ext_AA, Ext_B {} // instructions: I, J, JJ and K
+Core Core1 provides Ext_A         {} // instructions: I and J
+Core Core2 provides Ext_AA, Ext_B {} // instructions: I, J, JJ and K
 ```
 
 Another modularization feature in CoreDSL 2 is the `functions` section, as illustrated in the code below.
