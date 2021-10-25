@@ -6,7 +6,7 @@ The effective architectural state for a core definition is the superset of archi
 
 ## Step 2: Evaluation of implementation parameters and register reset values
 
-For each parameter/reset value in the combined architectural state of a `CoreDef`, a CoreDSL 2 frontend must be able to evaluate all assignments to a unique value at compile time.
+For each parameter/reset value in the combined architectural state of a `Core`, a CoreDSL 2 frontend must be able to evaluate all assignments to a unique value at compile time.
 In other words, there must either be a single assignment in the combined architectural state, or in case multiple assignments exist, the expressions on their right-hand sides must evaluate to the same constant value after a fix point is reached.
 
 **Example**
@@ -15,12 +15,12 @@ InstructionSet A           { architectural_state { int XLEN;  } }
 InstructionSet B extends A { architectural_state { XLEN = 32; } }
 InstructionSet C extends A { architectural_state { XLEN = 16; } }
 
-CoreDef R provides A    { }                                    // ERROR: missing definition
-CoreDef S provides A    { architectural_state { XLEN = 17; } } // OK
-CoreDef T provides B    { }                                    // OK
-CoreDef U provides B    { architectural_state { XLEN = 32; } } // OK
-CoreDef V provides C    { architectural_state { XLEN = 32; } } // ERROR: conflicting definitions
-CoreDef W provides B, C { }                                    // ERROR: conflicting definitions
+Core R provides A    { }                                    // ERROR: missing definition
+Core S provides A    { architectural_state { XLEN = 17; } } // OK
+Core T provides B    { }                                    // OK
+Core U provides B    { architectural_state { XLEN = 32; } } // OK
+Core V provides C    { architectural_state { XLEN = 32; } } // ERROR: conflicting definitions
+Core W provides B, C { }                                    // ERROR: conflicting definitions
 ```
 
 ## Step 3: Composition of instruction set
@@ -42,7 +42,7 @@ In the following situation,
                       ┌───┴───┐   ┌───┴───┐   ┌───┴───┐   ┌───────┐
                       │   C   │   │   D   │   │   E   │   │   F   │
 ┌──────────────┐      └───┬───┘   └───┬───┘   └───┬───┘   └───┬───┘
-│CoreDef MyCore│provides
+│ Core MyCore  │provides
 │              │─ ─ ─ ─ ─ ┴ ─ ─ ─ ─ ─ ┴ ─ ─ ─ ─ ─ ┴ ─ ─ ─ ─ ─ ┘
 │              │
 └──────────────┘
