@@ -33,7 +33,7 @@ Functions       ::= 'functions' '{' Function* '}'
 Instructions    ::= 'instructions' '{' Instruction* '}'
 ```
 
-## CoreDef and InstructionSet
+## Core and InstructionSet
 
 The `CoreDef` construct models a processor core conforming to the given architectural description.
 The `InstructionSet` construct allows the separation of instruction set definition and core definition.
