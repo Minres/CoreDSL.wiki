@@ -18,13 +18,11 @@ The following type aliases are built-in:
 | `short`              | `signed short`       | `signed<16>`          |
 | `int`                | `signed int`         | `signed<32>`          |
 | `long`               | `signed long`        | `signed<64>`          |
-| `long long`          | `signed long long`   | `signed<128>`         |
 | `bool`               |                      | `unsigned<1>`         |
 |                      | `unsigned char`      | `unsigned<8>`         |
 |                      | `unsigned short`     | `unsigned<16>`        |
 |                      | `unsigned int`       | `unsigned<32>`        |
 |                      | `unsigned long`      | `unsigned<64>`        |
-|                      | `unsigned long long` | `unsigned<128>`       |
 
 Note that `unsigned`/`signed` without a size specification is not allowed.
 
