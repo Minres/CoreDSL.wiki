@@ -145,7 +145,7 @@ Let `X` be either `<<` or `>>`.
 | `u1 X u2` | | `unsigned<wr>`, *wr* = *w1* |
 | `s1 X s2` | | `signed<wr>`, *wr* = *w1* |
 | `s1 X u2` | | `signed<wr>`, *wr* = *w1* |
-| `u1 X s2` | | `signed<wr>`, *wr* = *w1* |
+| `u1 X s2` | | `unsigned<wr>`, *wr* = *w1* |
 
 Right shifts (`>>`) are arithmetic right shifts if the left operand is signed, and logical right shifts otherwise.
 
