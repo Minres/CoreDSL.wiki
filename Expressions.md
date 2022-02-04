@@ -130,7 +130,7 @@ unsigned<w1> u1; unsigned<w2> u2;
 | `u1 % s2` | | `unsigned<wr>`, *wr* = min(*w1*, *w2* - 1)|
 
 ### Bitwise AND, OR, XOR
-Let `X` be either `&`, `|` or `^.
+Let `X` be either `&`, `|` or `^`.
 | Expression | Conditions | Result type |
 | :--------- | :--------- | :---------- |
 | `u1 X u2` | | `unsigned<wr>`, *wr* = max(*w1*, *w2*) |
