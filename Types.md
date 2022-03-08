@@ -35,16 +35,11 @@ The keywords `float` and `double` are reserved for future extensions of CoreDSL.
 ## Derived types
 
 CoreDSL 2 adopts the C language's array, structure (keyword `struct`), union and pointer types.
-The bit-field notation in `struct`s and `union`s is supported; the bit-fields' types map to CoreDSL 2's integer types in the obvious way, for example,
+The bit-field notation in `struct`s and `union`s is not supported; use the native CoreDSL 2's integer types instead.
 
-```
-struct foo { int bar : 3; unsigned baz : 17; };
-```
-
-is equivalent to
-
-```
-struct foo { signed<3> bar; unsigned<17> baz; };
+```C++
+struct foo { int bar : 3; unsigned baz : 17; };  // NOT supported
+struct foo { signed<3> bar; unsigned<17> baz; }; // <-- use this!
 ```
 
 We impose an additional limitation on pointer types:
