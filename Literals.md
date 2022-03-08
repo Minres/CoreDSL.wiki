@@ -13,6 +13,7 @@ As `bool` is an alias for `unsigned<1>`, we define `bool false = 0, true = 1;`.
 The automatic width-inference may be inconvenient in certain situations.
 To that end, CoreDSL 2 also supports integer literals with an explicit width specification in a Verilog-inspired syntax, i.e. `<size>'<signed><base><value>`.
 The base may be `b` (binary), `o` (octal), `d` (decimal) or `h` (hexadecimal).
+The literal `<value>` must be representable in the specified `<size>` bits.
 
 ### Examples
 
@@ -31,6 +32,7 @@ The base may be `b` (binary), `o` (octal), `d` (decimal) or `h` (hexadecimal).
 | `4'sb1011` | `signed<4>` | -5 |
 | `6'sd42` | `signed<6>` | -22 |
 | `16'hFFFF` | `unsigned<16>` | 2^16 - 1 |
+| `5'd42` | Error! |  |
 
 Note that we do not exploit the asymmetry of the two's complement representation here.
 Technically, `-1` could be represented as a `signed<1>` type (i.e., just the sign bit), but as it is parsed as `UnaryMinus(IntLiteral(1))`, the type rules mandate that `-1` has the static type `signed<2>`.
