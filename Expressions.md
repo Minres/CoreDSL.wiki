@@ -129,6 +129,8 @@ unsigned<w1> u1; unsigned<w2> u2;
 | `s1 % u2` | | `signed<wr>`, *wr* = min(*w1*, *w2* + 1) |
 | `u1 % s2` | | `unsigned<wr>`, *wr* = min(*w1*, *w2* - 1)|
 
+*TODO(jopperm):* Specify concrete semantics for this operation (as modulo is always contentious), and check the `u1 % s2` case as it may yield an (invalid!) `unsigned<0>` type.
+
 ### Bitwise AND, OR, XOR
 Let `X` be either `&`, `|` or `^`.
 | Expression | Conditions | Result type |
