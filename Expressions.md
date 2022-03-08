@@ -152,6 +152,8 @@ Let `X` be either `<<` or `>>`.
 | `u1 X s2` | | `unsigned<wr>`, *wr* = *w1* |
 
 Right shifts (`>>`) are arithmetic right shifts if the left operand is signed, and logical right shifts otherwise.
+The shift amount is not wrapped/truncated — if it exceeds the bit-size of the left operand, all of the left operand's bits are shifted "out of" the result value.
+If the shift amount is negative, the shift direction is flipped, e.g. `x << (-k)` ⇔ `x >> k` and vice versa.
 
 ### Logical AND, OR
 The logical operators produce values of type `bool`, i.e. `unsigned<1>`.
