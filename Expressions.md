@@ -158,6 +158,10 @@ If the shift amount is negative, the shift direction is flipped, e.g. `x << (-k)
 ### Logical AND, OR
 The logical operators produce values of type `bool`, i.e. `unsigned<1>`.
 
+### Comparisons
+The comparison operators `==`, `!=`, `<`, `>`, `<=`, `>=` are defined for all integer types and always produce a `bool` (`unsigned<1>`) value.
+They perform a comparison based on the value represented by the operands, and do not take the operand types into account. For example, `3'sd1 == 17'b1` shall return `true`.
+
 ### Assignment
 For simple assignments `x = expr`, the [casting rules](https://github.com/Minres/CoreDSL/wiki/Types#casting) hold.
 
