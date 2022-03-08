@@ -38,6 +38,8 @@ The current specification of the C language shall provide fall-back rules for an
 
 [Rationale](https://github.com/Minres/CoreDSL/wiki/Rationale) for certain design decisions
 
+[Warnings](https://github.com/Minres/CoreDSL/wiki/Warnings) (Recommendation for frontends)
+
 # Examples
 
 **RISC-V**:
