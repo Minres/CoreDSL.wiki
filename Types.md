@@ -7,7 +7,7 @@ IntegerType ::= ('signed' | 'unsigned') '<' ConstantExpression '>'
              |  IntegerTypeAlias
 ```
 The expression in the angle brackets denotes the width/size in bits, and may only comprise literals and implementation parameters.
-Implementations shall use a two's complement encoding for integer values.
+Implementations shall use a *two's complement encoding* for integer values.
 
 ### Type aliases
 
@@ -60,7 +60,8 @@ ptr = &B[2]; // error, reassigning to new entity
 ## Casting
 
 - Ground rule: *Never loose precision or sign-information in implicit casts!*
-- The choice of zero- or sign-extension depends on the signedness of the *source* type.
+- Casting to a wider type results in a zero- or sign-extension, depending on the signedness of the *source* type.
+- Casting to a narrower type results in a truncation of the two's complement-encoded value.
 - Casting a signed type to an unsigned type with different size first changes size and then converts to unsigned
 - Casting an unsigned type to a signed type with different size first changes size and then converts to signed
 - Special casts:
