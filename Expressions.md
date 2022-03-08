@@ -168,7 +168,7 @@ For simple assignments `x = expr`, the [casting rules](https://github.com/Minres
 Combined assignments `x op= expr` for variable `x` of type `T` are valid iff `expr` is implicitly convertible to `T`. They are then evaluated as `x = (T) x op (expr)`.
 Note that explicit cast, which means that the result of `x op (expr)` may be silently truncated.
 
-```C++
+```
 unsigned<10> x = ...;
 x += 10'd1; // OK (unsigned<11> intermediate value is truncated)
 x += 11'd1; // Error! Cannot assign a 11-bit value to `x` even without considering the operation
