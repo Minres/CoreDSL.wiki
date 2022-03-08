@@ -140,6 +140,8 @@ Let `X` be either `&`, `|` or `^`.
 | `s1 X u2` | | `signed<wr>`, *wr* = max(*w1*, *w2*) |
 | `u1 X s2` | | `signed<wr>`, *wr* = max(*w1*, *w2*) |
 
+Note that differently-sized operands are allowed and subject to the usual casting rules, mostly for consistency with the other arithmetic operations.
+
 ### Shift operations
 Let `X` be either `<<` or `>>`.
 | Expression | Conditions | Result type |
