@@ -156,8 +156,15 @@ The logical operators produce values of type `bool`, i.e. `unsigned<1>`.
 
 ### Assignment
 For simple assignments `x = expr`, the [casting rules](https://github.com/Minres/CoreDSL/wiki/Types#casting) hold.
-Combined assignments `x op= expr` for variable `x` of type `T` are evaluated as `x = (T) x op (expr)`.
+
+Combined assignments `x op= expr` for variable `x` of type `T` are valid iff `expr` is implicitly convertible to `T`. They are then evaluated as `x = (T) x op (expr)`.
 Note that explicit cast, which means that the result of `x op (expr)` may be silently truncated.
+
+```C++
+unsigned<10> x = ...;
+x += 10'd1; // OK (unsigned<11> intermediate value is truncated)
+x += 11'd1; // Error! Cannot assign a 11-bit value to `x` even without considering the operation
+```
 
 ### Post/Pre Increment/Decrement
 These operators yield the same type as the variable they are applied to.
