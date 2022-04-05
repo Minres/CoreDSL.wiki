@@ -178,7 +178,7 @@ assembly: "f{rd}, f{rs1}, f{rs2}";
 ```
 `{rd}` is replaced by the value of the named `EncodingField` "rd". All format specifier can be used:
 ```
-encoding: imm[31:12]s :: ...;
+encoding: imm[31:12] :: ...;
 assembly: "{imm:#08x}";
 ```
 formats the value of the `EncodingField` "imm" as an 8-digit hex value with leading zeros in alternate form (with leading `0x`).
