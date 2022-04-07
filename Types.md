@@ -42,15 +42,7 @@ struct foo { int bar : 3; unsigned baz : 17; };  // NOT supported
 struct foo { signed<3> bar; unsigned<17> baz; }; // <-- use this!
 ```
 
-We impose an additional limitation on pointer types:
-Pointers are statically associated with the entity they point into.
-This association cannot be changed through a subsequent assignment.
-```C++
-int A[16], B[32];
-int *ptr = &A[3];
-ptr = &A[7]; // ok
-ptr = &B[2]; // error, reassigning to new entity
-```
+Pointer types are unsupported.
 
 ## Casting
 
