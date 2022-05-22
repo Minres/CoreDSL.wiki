@@ -1,32 +1,8 @@
 Each core definition undergoes an elaboration phase in which the combined architectural state and instruction set is determined.
 
-## Step 1: Composition of architectural state
+## Traversal order
 
-The effective architectural state for a core definition is the superset of architectural state items from provided and local declarations. Identical declarations (same name, type, dimensions, attributes) occurring in disjoint parts of the ISA hierarchy are merged; other than that, the names of architectural state items must be unique.
-
-## Step 2: Evaluation of implementation parameters and register reset values
-
-For each parameter/reset value in the combined architectural state of a `Core`, a CoreDSL 2 frontend must be able to evaluate all assignments to a unique value at compile time.
-In other words, there must either be a single assignment in the combined architectural state, or in case multiple assignments exist, the expressions on their right-hand sides must evaluate to the same constant value after a fix point is reached.
-
-**Example**
-```
-InstructionSet A           { architectural_state { int XLEN;  } }
-InstructionSet B extends A { architectural_state { XLEN = 32; } }
-InstructionSet C extends A { architectural_state { XLEN = 16; } }
-
-Core R provides A    { }                                    // ERROR: missing definition
-Core S provides A    { architectural_state { XLEN = 17; } } // OK
-Core T provides B    { }                                    // OK
-Core U provides B    { architectural_state { XLEN = 32; } } // OK
-Core V provides C    { architectural_state { XLEN = 32; } } // ERROR: conflicting definitions
-Core W provides B, C { }                                    // ERROR: conflicting definitions
-```
-
-## Step 3: Composition of instruction set
-
-A frontend shall walk the ISA hierarchy in topological order, honoring the order of the `provides` clause, and add the instruction definitions it encounters to the core's combined instruction set.
-Instructions may be redefined in this process; later definitions overwrite earlier ones.
+A frontend shall walk the ISA hierarchy in topological order, honoring the order of the `provides` clause.
 
 **Example**
 In the following situation,
@@ -47,6 +23,36 @@ In the following situation,
 │              │
 └──────────────┘
 ```
-the instruction definitions are considered in the order `A, C, B, D, E, F, MyCore`.
+the instruction sets and core definitions are considered in the order `A, C, B, D, E, F, MyCore`.
+
+## Composition of architectural state and user-defined types
+
+The effective architectural state for a core definition is the superset of architectural state items from provided and local declarations. Identical declarations (same name, type, dimensions, attributes) occurring in disjoint parts of the ISA hierarchy are merged; other than that, the names of architectural state items must be unique. The same rules hold for `struct/union/enum` type declarations inside the architectural state sections.
+
+## Evaluation of implementation parameters and register reset values
+
+For each parameter/reset value in the combined architectural state of a `Core`, the **last** assignment is effective, according to the [traversal order specified above](#traversal-order) and the source code order inside the sections. Assigments of implementation parameters in functions and instruction definitions are forbidden. Multiple passes may be required to reach a fixpoint. Cyclic dependencies between parameters must be detected and reported as errors.
+
+**Example**
+```
+InstructionSet A {
+  architectural_state {
+    int bits   = 128;
+    int nelems =   4;
+    int ewidth = bits/nelems; 
+    register unsigned<ewidth> regA[nelems];
+  }
+}
+
+InstructionSet B extends A { architectual_state { bits = 1024; }}
+
+Core C provides A { architectual_state { nelems = 16; }}
+Core D provides B {}
+```
+Here, Core `C` will have a register field with 16 elements of type `unsigned<8>`, whereas Core `D` contains a register field with 4 elements of type `unsigned<256>`.
+
+## Composition of instruction set
+
+A core definition's instruction set is the combination of provided instruction sets and its local `instructions` section. Instructions may be redefined in this process; the **last** definition is effective, again according to the [traversal order](#traversal-order) and the source code order inside the sections. 
 
 A frontend shall test the instruction encodings in the combined instruction set for collisions.

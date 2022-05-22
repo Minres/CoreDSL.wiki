@@ -50,17 +50,20 @@ In all forms, optional [attributes](https://github.com/Minres/CoreDSL/wiki/Attri
 
 A *constant expression* shall be comprised exclusively of literals and implementation parameters.
 
-### Implementation parameters
+### Implementation parameters and constants
 
 Simple variable declarations yield *implementation parameters*.
-The parameter may be initialized at the declaration site.
+The parameter may be initialized at the declaration site, or [assigned](#assignments) in an architectural state section.
+If the `const` keyword is present, the initialization is mandatory, and subsequent reassignments are forbidden.
 ```
 ArchStateItem ::= TypeSpecifier? ID ('=' ConstantExpression)? Attribute* ';'
+ArchStateItem ::= 'const' TypeSpecifier? ID '=' ConstantExpression Attribute* ';'
 ```
 **Examples**
 ```
 int XLEN;
 int REG_LEN = 32;
+const int MAGIC_NUM = 42;
 ```
 
 ### Registers
