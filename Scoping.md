@@ -17,7 +17,7 @@ The following rules apply to all scope types:
 InstructionSet A {
     // ISA scope: param_A, foo_A
     architectural_state {
-        int<32> param_A;
+        signed<32> param_A;
     }
 
     instructions {
@@ -27,23 +27,23 @@ InstructionSet A {
                 // instruction scope: field_A + ISA scope
             {
                 // block scope: local_A, local_A2 + instruction scope
-                int<32> local_A;
+                signed<32> local_A;
                 // visible here: local_A + instruction scope
                 if (field_A < 42) {
                     // nested block scope 1: local_AA + block scope
-                    int<32> local_AA;
+                    signed<32> local_AA;
                 } else {
                     // nested block scope 2: local_A + block scope
-                    int<32> local_A; // shadows local_A from block scope
+                    signed<32> local_A; // shadows local_A from block scope
                 }
-                int<32> local_A2;
+                signed<32> local_A2;
                 // visible here: local_A, local_A2 + instruction scope
             }
         }
     }
     
     functions {
-        void foo_A(int<32> arg_A) {
+        void foo_A(signed<32> arg_A) {
             // function scope: arg_A + ISA scope
             // see instruction above for block scopes
         }
@@ -53,22 +53,21 @@ InstructionSet A {
 InstructionSet B extends A {
     // ISA scope: param_B, foo_A, param_A
     architectural_state {
-        int<32> param_B;
+        signed<32> param_B;
     }
 }
 
 InstructionSet C {
     // ISA scope: param_C
     architectural_state {
-        int<32> param_C;
+        signed<32> param_C;
     }
 }
 
 Core Z provides B, C {
     // ISA scope: param_Z, param_B, foo_A, param_A, param_C
     architectural_state {
-        int<32> param_Z;
+        signed<32> param_Z;
     }
 }
 ```
-
