@@ -56,8 +56,8 @@ Simple variable declarations yield *implementation parameters*.
 The parameter may be initialized at the declaration site, or [assigned](#assignments) in an architectural state section.
 If the `const` keyword is present, the initialization is mandatory, and subsequent reassignments are forbidden.
 ```
-ArchStateItem ::= TypeSpecifier? ID ('=' ConstantExpression)? Attribute* ';'
-ArchStateItem ::= 'const' TypeSpecifier? ID '=' ConstantExpression Attribute* ';'
+ArchStateItem ::= TypeSpecifier ID ('=' ConstantExpression)? Attribute* ';'
+ArchStateItem ::= 'const' TypeSpecifier ID '=' ConstantExpression Attribute* ';'
 ```
 **Examples**
 ```
