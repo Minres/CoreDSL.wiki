@@ -31,7 +31,7 @@ The effective architectural state for a core definition is the superset of archi
 
 ## Evaluation of implementation parameters and register reset values
 
-For each parameter/reset value in the combined architectural state of a `Core`, the **last** assignment is effective, according to the [traversal order specified above](#traversal-order) and the source code order inside the sections. Assigments of implementation parameters in functions and instruction definitions are forbidden. Multiple passes may be required to reach a fixpoint. Cyclic dependencies between parameters must be detected and reported as errors.
+For each parameter/reset value in the combined architectural state of a `Core`, the **last** assignment is effective, according to the [traversal order specified above](#traversal-order) and the source code order inside the sections. Assigments of implementation parameters in functions and instruction definitions are forbidden. Multiple passes may be required to reach a fixpoint. Cyclic dependencies are prohibited.
 
 **Example**
 ```
