@@ -52,6 +52,8 @@ We distuingish the following three access modes, based on the keywords present a
 | `extern` | Main memory address space | Load/store happen at unspecified times
 | `volatile` | Program counter (`register`) or memory-mapped I/O (`extern`) | Atomic updates via when-statement only
 
+> Question: Do CSRs fit in here?
+
 ### Register access mode
 
 **Writes** to non-volatile registers are visible to the instructions following the base instruction in the main core, subject to a *dynamic dependence resolution* (DDR) mechanism (e.g. a scoreboard).
