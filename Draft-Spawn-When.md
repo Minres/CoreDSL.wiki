@@ -1,3 +1,11 @@
+```
+  ____  ____      _    _____ _____ 
+ |  _ \|  _ \    / \  |  ___|_   _|
+ | | | | |_) |  / _ \ | |_    | |  
+ | |_| |  _ <  / ___ \|  _|   | |  
+ |____/|_| \_\/_/   \_\_|     |_|   
+```
+
 > TODO: Update intro examples sin/zol and refer to them here
 
 ## Syntax and contextual constraints
