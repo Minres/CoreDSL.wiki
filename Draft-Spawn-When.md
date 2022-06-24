@@ -7,7 +7,7 @@
 ```
 
 ## Example
-```C
+```Verilog
 SIN {
   encoding: 12'd0 :: rs1[4:0] :: 3'd0 :: rd[4:0] :: 7'd0;
   behavior: {
@@ -49,7 +49,7 @@ Semantically, the execution of the instruction ends at the spawned statement, wh
 Local variables and instruction fields of the base instruction are captured when control-flow reaches the spawn-statement, and are accessible inside it.
 Modifications of local variables are not visible outside the spawn-statement.
 
-```C
+```Verilog
 SPAWN_LOCAL {
   encoding: field[3:0] :: 28'd0;
   behavior: {
@@ -80,7 +80,7 @@ We distuingish the following three access modes, based on the keywords present a
 **Writes** to non-volatile registers are visible to the instructions following the base instruction in the main core, subject to a *dynamic dependence resolution* (DDR) mechanism (e.g. a scoreboard).
 This means that instructions using a register value written in a spawn-statement wait for the value to be valid and written, whereas unrelated instructions can execute in parallel with the spawn-statement.
 
-```C
+```Verilog
 SPAWN_REGWRITE {
   encoding: 17'd0 :: rd[4:0] :: 7'd0;
   behavior: { spawn { X[rd] = 0; } }
@@ -89,7 +89,7 @@ SPAWN_REGWRITE {
 
 **Reads** of non-volatile registers access a _snapshot_ of the architectural state at the end of the base instruction/start of the spawn-statement.
 
-```C
+```Verilog
 SPAWN_REGREAD {
   encoding: 7'd0 :: rs2[4:0] :: rs1[4:0] :: 3'd0 :: rd[4:0] :: 7'd0;
   behavior: {
@@ -104,7 +104,7 @@ SPAWN_REGREAD {
 ```
 It is highly recommended to hoist register reads into the base instruction, to make it explicit to the reader that a snapshot of values is taken.
 
-```C
+```Verilog
 SPAWN_REGREAD_HOISTED {
   encoding: 7'd0 :: rs2[4:0] :: rs1[4:0] :: 3'd0 :: rd[4:0] :: 7'd0;
   behavior: {
@@ -129,7 +129,7 @@ It is therefore the responsibility of the user program to orchestrate address-sp
 Volatile architectural state elements can only be _updated atomically_ through a when-statement, but cannot be read or written individually.
 
 This is best illustrated with an instruction that sets up a zero overhead loop:
-```C
+```Verilog
 SPAWN_SETUP_ZOL {
   encoding: offset[11:0] :: rs1[4:0] :: 15'd0;
   behavior: {
@@ -155,7 +155,7 @@ Implementations must define a priority order for atomic updates.
 ### Risk of deadlocks
 Note that mixing non-volatile register writes and atomic updates in the same spawn-statement may lead to deadlocks:
 
-```C
+```Verilog
 architectural_state { volatile register unsigned<32> counter; }
 instructions {
   INCR_COUNTER {
