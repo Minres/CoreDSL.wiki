@@ -37,15 +37,14 @@ WhenStatement ::= 'when' '(' condition=Expression ')' Statement
 ```
 
 The `when` keyword denotes that the given condition shall be continously evaluted.
-The following statement is executed atomically when the condition becomes true.
+The following statement is executed _atomically_ after the condition evaluates to `true`.
+This means that the statement is guaranteed to see the _same_ state as the prior evaluation did.
 
 The condition must be an expression that references _at least one volatile architectural state element_, and evaluates to a `bool` value.
 
-> Question: Should we limit volatile writes to ASEs that are read in the condition? Is that too limited?
-
 ## Interaction with the base instruction
 
-Semantically, the execution of the instruction ends at the spawned statement, which itself continues to execute in the background.
+Semantically, the execution of the base instruction ends at the spawned statement, which itself continues to execute in the background.
 Local variables and instruction fields of the base instruction are captured when control-flow reaches the spawn-statement, and are accessible inside it.
 Modifications of local variables are not visible outside the spawn-statement.
 
@@ -65,15 +64,13 @@ SPAWN_LOCAL {
 ## Interaction with the main core
 
 The interaction of spawn-statements with the main core is limited to accesses to architectural state elements.
-We distuingish the following three access modes, based on the keywords present at the declaration of the architectural state element (or an alias thereof).
+We distinguish the following three access modes, based on the keywords present at the declaration of the architectural state element (or an alias thereof).
 
 | Keywords | Example | Access mode
 |-|-|-|
 | `register` | RISC-V `X` registers | Snapshot, dynamic dependence resolution
 | `extern` | Main memory address space | Load/store happen at unspecified times
 | `volatile` | Program counter (`register`) or memory-mapped I/O (`extern`) | Atomic updates via when-statement only
-
-> Question: Do CSRs fit in here?
 
 ### Register access mode
 
@@ -122,8 +119,6 @@ SPAWN_REGREAD_HOISTED {
 Loads from, and stores to, a non-volatile address space happen at an unspecified future time.
 It is therefore the responsibility of the user program to orchestrate address-space-accessing instructions in a way that ensures semantically correct execution.
 
-> Question: I really don't want to dive into memory consistency models here, but do we need do guarantee that the accesses inside a spawn-statement happen in-order, or something similar?
-
 ### Atomic access mode
 
 Volatile architectural state elements can only be _updated atomically_ through a when-statement, but cannot be read or written individually.
@@ -133,15 +128,16 @@ This is best illustrated with an instruction that sets up a zero overhead loop:
 SPAWN_SETUP_ZOL {
   encoding: offset[11:0] :: rs1[4:0] :: 15'd0;
   behavior: {
+    // Execute the instructions [`startPC`, `endPC`) `count`-times.
     unsigned<32> startPC = (unsigned<32>) PC + 4;
-    unsigned<32> endPC   = (unsigned<32>) PC + offset;
+    unsigned<32> endPC   = (unsigned<32>) PC + offset + 4;
     unsigned<32> count   = X[rs1];
     
     spawn {
       while (count > 0) {
-        when (PC > endPC) { // blocks until PC changes from endPC to endPC+4,
-          PC = startPC;     // and atomically overrides the original value change
-                            // with the startPC value.
+        when (PC == endPC) { // blocks until `PC` changes to `endPC`, then atomically
+          PC = startPC;      // overrides the original value change with the
+                             // `startPC` value.
         }
         // outside the when-statement, the normal/fully-decoupled execution of the
         // spawn-statement continues
@@ -184,9 +180,8 @@ would lead to a deadlock situation. It is therefore strongly encouraged to _eith
 
 > Question: Or should be just disallow this situation altogether?
 
-## Further considerations
+## Further considerations and open questions
 
-Multiple spawn-statements may overlap at runtime.
+- Multiple spawn-statements may overlap at runtime.
 Hence, the implementation must define an arbitration mechanism to access shared resources such as register files or address spaces.
-
-> Question: Can we raise an interrupt/exeception from within the spawn statement?
+- The semantics of reading/writing CSRs, as well as raising an interrupt/exeception from within a spawn statement, are currently undefined.
