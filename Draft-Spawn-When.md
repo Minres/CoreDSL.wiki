@@ -6,10 +6,23 @@
  |____/|_| \_\/_/   \_\_|     |_|   
 ```
 
-## Example
+## Syntax and contextual constraints
+
+The `spawn` keyword marks a statement (usually, a compound statement or a function call) for decoupled execution.
+
+```
+SpawnStatement ::= 'spawn' Statement
+```
+
+Spawn-statements are only allowed as the last statement of the instruction's behavior specification.
+This implies that there can be only one spawn-statement per instruction, and spawn-statements cannot be nested.
+We denote the instruction hosting a spawn-statement as its *base* instruction.
+
+### Example
+
 ```Verilog
 SIN {
-  encoding: 12'd0 :: rs1[4:0] :: 3'd0 :: rd[4:0] :: 7'd0;
+  encoding: 12'd0 :: rs1[4:0] :: 3'd0 :: rd[4:0] :: 7'b0010111;
   behavior: {
     unsigned<32> x = X[rs1];
     spawn {
@@ -19,38 +32,16 @@ SIN {
   }
 }
 ```
-See [below](#atomic-access-mode) for an example modeling a zero-overhead loop.
-
-## Syntax and contextual constraints
-
-```
-SpawnStatement ::= 'spawn' Statement
-```
-The `spawn` keyword marks a statement (usually, a compound statement or a function call) for decoupled execution.
-
-Spawn-statements are only allowed as the last statement of the instruction's behavior specification.
-This implies that there can be only one spawn-statement per instruction, and spawn-statements cannot be nested.
-We denote the instruction hosting a spawn-statement as its *base* instruction.
-
-```
-WhenStatement ::= 'when' '(' condition=Expression ')' Statement
-```
-
-The `when` keyword denotes that the given condition shall be continously evaluted.
-The following statement is executed _atomically_ after the condition evaluates to `true`.
-This means that the statement is guaranteed to see the _same_ state as the prior evaluation did.
-
-The condition must be an expression that references _at least one volatile architectural state element_, and evaluates to a `bool` value.
 
 ## Interaction with the base instruction
 
 Semantically, the execution of the base instruction ends at the spawned statement, which itself continues to execute in the background.
-Local variables and instruction fields of the base instruction are captured when control-flow reaches the spawn-statement, and are accessible inside it.
+Local variables and instruction fields of the base instruction are _captured_ when control-flow reaches the spawn-statement, and are accessible inside it.
 Modifications of local variables are not visible outside the spawn-statement.
 
 ```Verilog
 SPAWN_LOCAL {
-  encoding: field[3:0] :: 28'd0;
+  encoding: field[3:0] :: 21'd0 :: 7'b0010111;
   behavior: {
     unsigned<6> localvar = field * 2;
     spawn {
@@ -64,31 +55,28 @@ SPAWN_LOCAL {
 ## Interaction with the main core
 
 The interaction of spawn-statements with the main core is limited to accesses to architectural state elements.
-We distinguish the following three access modes, based on the keywords present at the declaration of the architectural state element (or an alias thereof).
+In the following sections, we distinguish between _non-volatile_ and _volatile_ accesses, based on the presence of the `volatile` keyword at the declaration of the architectural state element (or an alias thereof).
 
-| Keywords | Example | Access mode
-|-|-|-|
-| `register` | RISC-V `X` registers | Snapshot, dynamic dependence resolution
-| `extern` | Main memory address space | Load/store happen at unspecified times
-| `volatile` | Program counter (`register`) or memory-mapped I/O (`extern`) | Atomic updates via when-statement only
+## Accesses to non-volatile architectural state elements
 
-### Register access mode
-
-**Writes** to non-volatile registers are visible to the instructions following the base instruction in the main core, subject to a *dynamic dependence resolution* (DDR) mechanism (e.g. a scoreboard).
+**Writes to non-volatile registers**, e.g. the RISC-V standard `X` registers, are visible to the instructions following the base instruction in the main core, subject to a *dynamic dependence resolution* (DDR) mechanism (e.g. a scoreboard).
 This means that instructions using a register value written in a spawn-statement wait for the value to be valid and written, whereas unrelated instructions can execute in parallel with the spawn-statement.
 
 ```Verilog
 SPAWN_REGWRITE {
-  encoding: 17'd0 :: rd[4:0] :: 7'd0;
+  encoding: 17'd0 :: rd[4:0] :: 7'b0010111;
   behavior: { spawn { X[rd] = 0; } }
 }
 ```
 
-**Reads** of non-volatile registers access a _snapshot_ of the architectural state at the end of the base instruction/start of the spawn-statement.
+The index expression _may only contain literals and encoding fields_.
+This restriction ensures that the indices of registers written inside a spawn statement can be determined while decoding the base instruction, and reported to the DDR mechanism.
+
+**Reads of non-volatile registers** access a _snapshot_ of the architectural state at the end of the base instruction/start of the spawn-statement.
 
 ```Verilog
 SPAWN_REGREAD {
-  encoding: 7'd0 :: rs2[4:0] :: rs1[4:0] :: 3'd0 :: rd[4:0] :: 7'd0;
+  encoding: 7'd0 :: rs2[4:0] :: rs1[4:0] :: 3'd0 :: rd[4:0] :: 7'b0010111;
   behavior: {
     // <<HERE>>
     spawn {
@@ -103,7 +91,7 @@ It is highly recommended to hoist register reads into the base instruction, to m
 
 ```Verilog
 SPAWN_REGREAD_HOISTED {
-  encoding: 7'd0 :: rs2[4:0] :: rs1[4:0] :: 3'd0 :: rd[4:0] :: 7'd0;
+  encoding: 7'd0 :: rs2[4:0] :: rs1[4:0] :: 3'd0 :: rd[4:0] :: 7'b0010111;
   behavior: {
     unsigned<32> x = X[rs1], z = X[rs2];
     spawn {
@@ -112,21 +100,32 @@ SPAWN_REGREAD_HOISTED {
 } } }
 ```
 
-> Question: Impose constraints on the index expression, e.g. only instruction fields, to guarantee that it can be determined at decode-time which registers are read/writen?
+Again, the index expression _may only contain literals and encoding fields_, so that data dependences may be resolved at instruction decode time.
 
-### Address space access mode
-
-Loads from, and stores to, a non-volatile address space happen at an unspecified future time.
+**Loads from, and stores to, a non-volatile address space**, such as the RISC-V main memory, happen at an unspecified future time, and are not subject to a DDR mechanism.
 It is therefore the responsibility of the user program to orchestrate address-space-accessing instructions in a way that ensures semantically correct execution.
 
-### Atomic access mode
+## Accesses to volatile architectural state elements
 
 Volatile architectural state elements can only be _updated atomically_ through a when-statement, but cannot be read or written individually.
 
-This is best illustrated with an instruction that sets up a zero overhead loop:
+```
+WhenStatement ::= 'when' '(' condition=Expression ')' Statement
+```
+
+The `when` keyword denotes that the given condition shall be continously evaluted.
+The following statement is executed _atomically_ after the condition evaluates to `true`.
+This means that the statement is guaranteed to see the _same_ state as the prior evaluation did.
+
+The condition must be an expression that references _at least one volatile architectural state element_, and evaluates to a `bool` value.
+A spawn-statement may contain multiple `when`-statements, which are executed sequentially, however `when`-statements cannot be nested.
+This implies that for every spawn-statement, at most one when-statement can be active/waiting for a condition change at a time.
+
+### Example
+
 ```Verilog
 SPAWN_SETUP_ZOL {
-  encoding: offset[11:0] :: rs1[4:0] :: 15'd0;
+  encoding: offset[11:0] :: rs1[4:0] :: 8'd0 :: 7'b0010111;
   behavior: {
     // Execute the instructions [`startPC`, `endPC`) `count`-times.
     unsigned<32> startPC = (unsigned<32>) PC + 4;
@@ -146,20 +145,18 @@ SPAWN_SETUP_ZOL {
 } } }
 ```
 
-Implementations must define a priority order for atomic updates.
-
-### Risk of deadlocks
+## Deadlock prevention
 Note that mixing non-volatile register writes and atomic updates in the same spawn-statement may lead to deadlocks:
 
 ```Verilog
 architectural_state { volatile register unsigned<32> counter; }
 instructions {
   INCR_COUNTER {
-    encoding: 12'd0 :: rs1[4:0] :: 15'd0;
+    encoding: 12'd0 :: rs1[4:0] :: 8'd0 :: 7'b0010111;
     behavior: counter += X[rs1];
   }
   SPAWN_DEADLOCK {
-    encoding: 20'd0 :: rd[4:0] :: 7'd0;
+    encoding: 20'd0 :: rd[4:0] :: 7'b0010111;
     behavior: spawn {
         unsigned<32> oldCounter;
         when (counter >= 100) {
@@ -176,12 +173,12 @@ Here, assuming `counter < 100`, the instruction sequence
 SPAWN_DEADLOCK rd=$x3
 INCR_COUNTER rs1=$x3
 ```
-would lead to a deadlock situation. It is therefore strongly encouraged to _either_ access non-volatiles registers, _or_ volatile state elements in a spawn-statement.
+would lead to a deadlock situation.
 
-> Question: Or should be just disallow this situation altogether?
+To that end, a spawn-statement may _either_ access non-volatiles registers, _or_ volatile state elements, but **must not mix these access modes**.
 
 ## Further considerations and open questions
 
 - Multiple spawn-statements may overlap at runtime.
-Hence, the implementation must define an arbitration mechanism to access shared resources such as register files or address spaces.
+Hence, the implementation must define an arbitration mechanism to access shared resources such as register files or address spaces. Similarly, implementation have to define a priority order to resolve concurrent atomic updates, i.e. in case multiple when-statements across different spawn-statements are triggered at the same time.
 - The semantics of reading/writing CSRs, as well as raising an interrupt/exeception from within a spawn statement, are currently undefined.
