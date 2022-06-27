@@ -118,7 +118,7 @@ The following statement is executed _atomically_ after the condition evaluates t
 This means that the statement is guaranteed to see the _same_ state as the prior evaluation did.
 
 The condition must be an expression that references _at least one volatile architectural state element_, and evaluates to a `bool` value.
-A spawn-statement may contain multiple `when`-statements, which are executed sequentially, however `when`-statements cannot be nested.
+A spawn-statement may contain multiple when-statements, which are executed sequentially, however when-statements cannot be nested.
 This implies that for every spawn-statement, at most one when-statement can be active/waiting for a condition change at a time.
 
 ### Example
@@ -180,5 +180,5 @@ To that end, a spawn-statement may _either_ access non-volatiles registers, _or_
 ## Further considerations and open questions
 
 - Multiple spawn-statements may overlap at runtime.
-Hence, the implementation must define an arbitration mechanism to access shared resources such as register files or address spaces. Similarly, implementation have to define a priority order to resolve concurrent atomic updates, i.e. in case multiple when-statements across different spawn-statements are triggered at the same time.
+Hence, the implementation must define an arbitration mechanism to access shared resources such as register files or address spaces. Similarly, implementations have to define a priority order to resolve concurrent atomic updates, i.e. in case multiple when-statements across different spawn-statements are triggered at the same time.
 - The semantics of reading/writing CSRs, as well as raising an interrupt/exeception from within a spawn statement, are currently undefined.
