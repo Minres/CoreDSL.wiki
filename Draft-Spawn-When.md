@@ -60,7 +60,7 @@ In the following sections, we distinguish between _non-volatile_ and _volatile_ 
 ## Accesses to non-volatile architectural state elements
 
 **Writes to non-volatile registers**, e.g. the RISC-V standard `X` registers, are visible to the instructions following the base instruction in the main core, subject to a *dynamic dependence resolution* (DDR) mechanism (e.g. a scoreboard).
-This means that instructions using a register value written in a spawn-statement wait for the value to be valid and written, whereas unrelated instructions can execute in parallel with the spawn-statement.
+This means that instructions using a register value written in a spawn-statement wait for the value to be valid and written, whereas unrelated instructions can execute in parallel with the spawn-statement (RAW/read-after-write dependences). Similarly, instructions writing to a certain register will also wait for all outstanding updates from spawn-statements to be committed (WAW/write-after-write dependences). Note that WAR/write-after-read dependences cannot occur because register reads are always performed at the start of execution and therefore cannot be deferred to happen later than a dependent write.
 
 ```Verilog
 SPAWN_REGWRITE {
