@@ -121,6 +121,12 @@ The condition must be an expression that references _at least one volatile archi
 A spawn-statement may contain multiple when-statements, which are executed sequentially, however when-statements cannot be nested.
 This implies that for every spawn-statement, at most one when-statement can be active/waiting for a condition change at a time.
 
+### Rationale for atomic update restriction
+
+CoreDSL does not have a notion of time (e.g. terms of cycles, pipeline stages, instructions, ...), and there is no DDR for volatile accesses. Therefore, we cannot give any guarantees about when an access will happen. For example, updating the program counter at an unspecified future time is not a useful action. Tying updates to volatile state to changes of that state provides a means of "timing" the action without actually modeling time.
+
+NB: Actions that are triggered by the user program (and not because of a state change), such as branching or starting an accelerator, should be specified in normal instruction behavior instead of in a spawn-statement, because then their timing is well-defined in the core's main pipeline.
+
 ### Example
 
 ```Verilog
