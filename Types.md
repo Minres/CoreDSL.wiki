@@ -82,3 +82,22 @@ u2 = (unsigned<2>) s4; // equivalent to (unsigned) ((signed<2>) s4), s4 is trunc
 s2 = (signed<2>)   u4; // equivalent to (signed) ((unsigned<2>) u4), u4 is truncated
 
 ```
+
+**NB:** In order to *sign-extend* an *unsigned value*, e.g. an encoding field that represents a signed immediate, an explicit cast to the same-size signed type is required.
+
+```verilog
+LUI {
+  encoding: imm[31:12] :: rd[4:0] :: 7'b0110111;
+  behavior: {
+      if (rd != 0) {
+      // WRONG: Zero-extends `imm` to XLEN, then makes it signed. Additionally,
+      //        this results in a type error, because you cannot assign
+      //        `signed<XLEN>` to `unsigned<XLEN>` without an explicit cast.
+      X[rd] = (signed<XLEN>) imm;
+
+      // CORRECT: Sign-extends `imm` to XLEN, then makes it unsigned again.
+      X[rd] = (unsigned<XLEN>) ((signed) imm));
+    }
+  }
+}
+```
