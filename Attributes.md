@@ -9,6 +9,7 @@
 
 ## [Instruction](https://github.com/Minres/CoreDSL/wiki/Structure-and-concepts#instructions) attributes
 - `[[enable=<condition>]]` indicates that the instruction is only active if condition (which may incorporate architectural state) evaluates to true.
+- `[[format=<name>]]` documents the instruction format, e.g. to be checked by downstream tools.
 - `[[no_cont]]` marks an instruction as changing the control flow e.g. a jump or raising a trap.
 - `[[cond]]` marks an instruction as conditionally changing the control flow e.g a conditional jump.
 - `[[flush]]` indicates an instruction changing the instruction memory.
