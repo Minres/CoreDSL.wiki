@@ -34,7 +34,7 @@ The keywords `float` and `double` are reserved for future extensions of CoreDSL.
 
 ## Derived types
 
-CoreDSL 2 adopts the C language's array, structure (keyword `struct`), union and pointer types.
+CoreDSL 2 adopts the C language's array, structure (keyword `struct`), union and enumeration (`enum`) types, which must be declared in the `architectural_state` section.
 The bit-field notation in `struct`s and `union`s is not supported; use the native CoreDSL 2's integer types instead.
 
 ```C++
@@ -42,7 +42,7 @@ struct foo { int bar : 3; unsigned baz : 17; };  // NOT supported
 struct foo { signed<3> bar; unsigned<17> baz; }; // <-- use this!
 ```
 
-Pointer types are unsupported.
+Pointer types and `typedef`s are unsupported.
 
 ## Casting
 
