@@ -51,7 +51,7 @@ In other words:
 If the range contains out-of-bounds elements for the given address space, the result is undefined.
 
 **Examples**
-```c++
+```verilog
 // architectural state
 extern unsigned<8> MEM[33'd1 << 32];
 
@@ -62,7 +62,7 @@ unsigned<32> load_word_BE     = MEM[addr : addr+3];
 
 #### Ranged bit access
 Let `val` be a scalar value `val` with width *w*.
-Then `val[from : to]` extracts *size*-many bits from `val` and returns an `unsigned<`*size`>` value.
+Then `val[from : to]` extracts *size*-many bits from `val` and returns an `unsigned<`*size*`>` value.
 
 - If `from` > `to`: concatenation of bits `val[from]`, ..., `val[to]`
 - If `from` < `to`: result value: concatenation of bits `val[to]`, ..., `val[from]`, i.e. order is *reversed*
@@ -71,7 +71,7 @@ Then `val[from : to]` extracts *size*-many bits from `val` and returns an `unsig
 If the range contains out-of-bounds bits for the given value, the result is undefined.
 
 **Examples:**
-```c++
+```verilog
 unsigned<5> x; unsigned<3> y; unsigned<4> z;
 x      = 5'b11000;
 x[1:0] = x[4:3];   // x == 5'b11011
