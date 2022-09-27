@@ -21,31 +21,64 @@ unsigned<5> x = 5'b10101;
 x[1] = x[4]; // x == 5'b10111
 ```
 
-### Bit range
+### Range operator
 
 We introduce a new operator at the same precedence level as the subscript operator, and with the following syntax:
 ```
-PostfixExpression ::= '[' ConstantExpression ':' ConstantExpression ']'
+PostfixExpression ::= '[' Expression ':' Expression ']'
 ```
-The operator extracts the *bit range* denoted by colon-separated operands.
-Let `val[from : to]` be an application of the operator to a scalar value `val` with width *w*.
-`from` and `to` must be constant expressions producing unsigned values strictly less than *w*.
+The operator represents a *range* denoted by colon-separated operands `from` and `to`.
+The *size* of the range must be compile-time evaluable.
+To that end, the operands must adhere to one of the following cases:
+- Both operands are *constant expressions*, i.e. they are comprised only of parameters and literals. Then *size* = `|from - to| + 1`
+- `from` is an identifier, and `to` is of the form `from ('+'|'-') offset`, where `offset` is a constant expression. Then *size* = `|offset| + 1`.
+- `to` is an identifier, and `from` is of the form `to ('+'|'-') offset`, where `offset` is a constant expression. Then *size* = `|offset| + 1`.
 
-- If `from` > `to`:
-    - result type: `unsigned<from - to + 1>`
-    - result value: concatenation of bits `val[from]`, ..., `val[to]`
-- If `from` < `to`:
-    - result type: `unsigned<to - from + 1>`
-    - result value: concatenation of bits `val[to]`, ..., `val[from]`, i.e. order is *reversed*
-- If `from` == `to`:
-    - equivalent to `val[from]`
+The operator is applicable to address space references, and expressions evaluating to a scalar value.
+The semantics and return types for both variants are detailed below.
+Note that the syntax can also be used to produce *lvalues* for assignments.
+
+#### Ranged address space access
+
+Let `AS` denote an address space of elements with width *w*.
+Then `AS[from : to]` retrieves and concatenates *size*-many consecutive elements from the address space, returning a value of type `unsigned<`*size* * *w*`>`.
+The element at index `from` contributes the most significant bits to the result, whereas the element at index `to` contribues the least significant bits.
+In other words:
+- If `from` > `to`: Little-endian
+- If `from` < `to`: Big-endian
+- If `from` == `to`: Single-element access, equivalent to `AS[from]`
+
+If the range contains out-of-bounds elements for the given address space, the result is undefined.
+
+**Examples**
+```c++
+// architectural state
+extern unsigned<8> MEM[33'd1 << 32];
+
+// instruction behavior
+unsigned<16> load_halfword_LE = MEM[addr+1 : addr];
+unsigned<32> load_word_BE     = MEM[addr : addr+3];
+```
+
+#### Ranged bit access
+Let `val` be a scalar value `val` with width *w*.
+Then `val[from : to]` extracts *size*-many bits from `val` and returns an `unsigned<`*size`>` value.
+
+- If `from` > `to`: concatenation of bits `val[from]`, ..., `val[to]`
+- If `from` < `to`: result value: concatenation of bits `val[to]`, ..., `val[from]`, i.e. order is *reversed*
+- If `from` == `to`: equivalent to `val[from]`
+
+If the range contains out-of-bounds bits for the given value, the result is undefined.
 
 **Examples:**
-```
-unsigned<5> x; unsigned<3> y;
+```c++
+unsigned<5> x; unsigned<3> y; unsigned<4> z;
 x      = 5'b11000;
 x[1:0] = x[4:3];   // x == 5'b11011
 y      = x[0:2];   // y ==   3'b110
+for (x = 31; x > 3; x -= 4)
+  z = 32'hDEADBEEF[x:x-3];
+  // z == 0xD, 0xE, 0xA, ...
 ```
 
 ### Concatenation
