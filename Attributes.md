@@ -8,7 +8,7 @@
 - `[[is_main_mem]]` marks an address space as corresponding to the core's main memory.
 
 ## [Instruction](https://github.com/Minres/CoreDSL/wiki/Structure-and-concepts#instructions) attributes
-- `[[enable=<condition>]]` indicates that the instruction is only active if condition (which may incorporate architectural state) evaluates to true *at runtime*.
+- `[[enable=<condition>]]` indicates that the instruction is only active if condition (which may incorporate architectural state) evaluates to true.
 - `[[no_cont]]` marks an instruction as changing the control flow e.g. a jump or raising a trap.
 - `[[cond]]` marks an instruction as conditionally changing the control flow e.g a conditional jump.
 - `[[flush]]` indicates an instruction changing the instruction memory.
