@@ -129,6 +129,15 @@ unsigned<32> &mvendorid = CSR[0xF11];            // address space element alias
 volatile unsigned<32> & ACC_REGS[8] = ACC[15:8]; // volatile address space range alias
 ```
 
+### Summary
+
+The following table summarizes valid modifier combinations (and their meaning) for declarations in the architectural state section. 
+
+| ↓ Ampersand / Keyword → | None | `register` | `extern` |
+| ---- | ---- | ---- | ---- |
+| no | [Parameter](#implementation-parameters-and-constants) | [Register](#registers) | [Address space](#address-spaces) |
+| yes | [Alias](#aliases) | *Error* | *Error* |
+
 ## Functions
 
 The `functions` section contains *function declarations and definitions* following the usual C syntax.
