@@ -27,7 +27,7 @@ the instruction sets and core definitions are considered in the order `A, C, B, 
 
 ## Composition of architectural state and user-defined types
 
-The effective architectural state for a core definition is the superset of architectural state items from provided and local declarations. Identical declarations (same name, type, dimensions, attributes) occurring in disjoint parts of the ISA hierarchy are merged; other than that, the names of architectural state items must be unique. The same rules hold for `struct/union/enum` type declarations inside the architectural state sections.
+The effective architectural state for a core definition is the superset of architectural state items from provided and local declarations. If parameters with the same name and type are declared in disjoint parts of the ISA hierarchy, these declarations are merged. Other than that, the names of architectural state items must be unique. The same rules hold for `struct/union/enum` type declarations inside the architectural state sections.
 
 ## Evaluation of implementation parameters and register reset values
 
