@@ -112,7 +112,7 @@ unsigned<w1> u1; unsigned<w2> u2;
 | Expression | Conditions | Result type |
 | :--------- | :--------- | :---------- |
 | `-u1` | | `signed<wr>`, *wr* = w1 + 1 |
-| `-s1` | | `signed<wr>`, *wr* = w1 |
+| `-s1` | | `signed<wr>`, *wr* = w1 + 1 |
 | `~u1` | | `unsigned<wr>`, *wr* = w1 |
 | `~s1` | | `signed<wr>`, *wr* = w1 |
 | `!u1` | | `unsigned<1>` |
