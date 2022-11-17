@@ -1,4 +1,4 @@
-CoreDSL 2 supports C-like declarations and initializations, and recognizes the `extern`, `volatile` and `register` keywords.
+CoreDSL 2 supports C-like declarations and initializations.
 Additionaly, [attributes](https://github.com/Minres/CoreDSL/wiki/Attributes) may be present to augment an object.
-Note that only specific forms of declarations are allowed in the [architectural_state](https://github.com/Minres/CoreDSL/wiki/Structure-and-concepts#architectural-state) sections.
-Registers, address spaces, aliases, and user-defined data types cannot be declared in an instruction's [behavior](https://github.com/Minres/CoreDSL/wiki/Structure-and-concepts#behavior) specification.
+
+Inside [architectural_state](https://github.com/Minres/CoreDSL/wiki/Structure-and-concepts#architectural-state) sections, specific forms of declarations are recognized as [registers](https://github.com/Minres/CoreDSL/wiki/Structure-and-concepts#registers), [address spaces](https://github.com/Minres/CoreDSL/wiki/Structure-and-concepts#address-spaces), [aliases](https://github.com/Minres/CoreDSL/wiki/Structure-and-concepts#aliases) and [parameters](https://github.com/Minres/CoreDSL/wiki/Structure-and-concepts#implementation-parameters-and-constants), based on the presence of storage class specifiers such as `register`, `extern` and `volatile`. These keywords are only valid in the architectural state sections, and prohibited elsewhere in the language.
