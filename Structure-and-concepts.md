@@ -115,7 +115,12 @@ extern const volatile unsigned<1>         ACC_DONE;       // port, interrupt s
 
 A declaration with an ampersand token between the type specifier and the identifier introduces an *alias*.
 Array declarations of this form result in *range aliases*.
-The initialization is mandatory, and the initial value must reference another register, or a single element of a register file or address space, or a range of elements in a register file or address space.
+The initialization is mandatory, and the initial value must reference one of the following entities:
+1) another register
+2) a single element of a register file or address space
+3) range of elements in a register file or address space
+4) a single bit in a scalar value (cases 1 & 2)
+5) a range of bits in a scalar value (cases 1 & 2)
 
 Aliases to external entities may use the `const` and `volatile` keywords as described above. The base entity's specifiers are not inherited, meaning that the respective keywords must be repeated in the alias declaration to maintain the same semantics as the base entity. 
 ```
@@ -127,6 +132,7 @@ ArchStateItem ::= 'const'? 'volatile'? TypeSpecifier ('[' ConstantExpression ']'
 unsigned<32> &ZERO = X[0];                       // register alias
 unsigned<32> &mvendorid = CSR[0xF11];            // address space element alias
 volatile unsigned<32> & ACC_REGS[8] = ACC[15:8]; // volatile address space range alias
+unsigned<16> &x10_hi = X[10][31:16];             // bit-range alias
 ```
 
 ### Summary
