@@ -1,3 +1,5 @@
+***Note:** This section is outdated and will be rewritten soon*
+
 We envision CoreDSL 2 to be suitable for the modelling of ISAX that imply the presence of complex functional units executing *independently* of the core's main pipeline.
 The code below presents an implementation of a zero-overhead loop mechanism using the [`spawn`](https://github.com/Minres/CoreDSL/wiki/Statements#spawn-keyword) keyword.
 The spawned region represents logic to periodically check and reset the program counter, and will continue to execute even after the `setup_ZOL` instruction is completed.
