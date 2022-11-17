@@ -195,6 +195,9 @@ The logical operators produce values of type `bool`, i.e. `unsigned<1>`.
 The comparison operators `==`, `!=`, `<`, `>`, `<=`, `>=` are defined for all integer types and always produce a `bool` (`unsigned<1>`) value.
 They perform a comparison based on the value represented by the operands, and do not take the operand types into account. For example, `3'sd1 == 17'b1` shall return `true`.
 
+### Conditional operator
+The conditional operator, `cond ? trueExpr : falseExpr`, expects `cond` to be an `unsigned<1>` value. Its result type is the smallest type to which `trueExpr` and `falseExpr` can be implicitly cast.
+
 ### Assignment
 For simple assignments `x = expr`, the [casting rules](https://github.com/Minres/CoreDSL/wiki/Types#casting) hold.
 
