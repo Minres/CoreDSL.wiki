@@ -4,8 +4,8 @@ A key requirement in the design of CoreDSL 2 is the ability to describe behavior
 2) Functional units in the background, such as a zero-overhead loop controller, which continuously watch and react to architectural state changes.
 
 CoreDSL 2 introduces two separate constructs* to support these use-cases:
-- Long-running instructions may contain a *spawn block* (marked with the `spawn` keyword), whose execution is decoupled from the main pipeline, meaning other instructions can be issued and committed independently of the spawn block.
-- Functional units in the background are described as *always blocks* (inside the `always` section). These blocks contain behavior that is executed repeatedly, at the same rate as instructions are fetched.
+- Long-running instructions may contain a [*spawn block*](https://github.com/Minres/CoreDSL/wiki/Statements#spawn-blocks) (marked with the `spawn` keyword), whose execution is decoupled from the main pipeline, meaning other instructions can be issued and committed independently of the spawn block.
+- Functional units in the background are described as [*always blocks*](https://github.com/Minres/CoreDSL/wiki/Structure-and-concepts#always-blocks) (inside an `always` section). These blocks contain behavior that is executed repeatedly, at the same rate as instructions are fetched.
 
 > *)
 We settled on these constructs after unsuccessfully considering concepts based on cooperative multitasking and guarded atomic actions to cover both use-cases at once.
