@@ -24,7 +24,7 @@ If the computation takes too long, the core may be stalled automatically, and ot
 ![without-spawn](https://user-images.githubusercontent.com/302546/204427104-4538c084-36c8-4a64-aa96-a9325a64852d.png)
 *Long-running custom instruction, [I1], stalling the main pipeline, but maintaining program order by accessing core resources in the corresponding stages.*
 
-A spawn block lifts the program order constraint.
+**A spawn block lifts the program order constraint.**
 While it executes, other instructions may already be issued and retired in the main pipeline.
 The behavior in the spawn block must not make any assumptions about the execution of other instructions that follow it in the main pipeline.
 
