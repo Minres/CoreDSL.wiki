@@ -22,14 +22,15 @@ Import          ::= 'import' STRING ';'
 ```
 
 A core description contains an arbitrary number of *instruction sets* and/or *core definitions*.
-Both entities are structured into *sections*, describing *architectural state*, internal and external *functions*, and *instructions*.
+Both entities are structured into *sections*, describing *architectural state*, internal and external *functions*, *always blocks*, and *instructions*.
 Additional sections may be added in the future versions of the language.
 ```
 InstructionSet  ::= 'InstructionSet' ID ('extends' ID)? '{' Sections '}'
 CoreDefinition  ::= 'Core' ID ('provides' ID (',' ID)*)? '{' Sections '}'
-Sections        ::= @(ArchState? Functions? Instructions?)
+Sections        ::= @(ArchState? Functions? AlwaysBlocks? Instructions?)
 ArchState       ::= 'architectural_state' '{' ArchStateItem* '}'
 Functions       ::= 'functions' '{' Function* '}'
+AlwaysBlocks    ::= 'always' '{' AlwaysBlock* '}'
 Instructions    ::= 'instructions' Attribute* '{' Instruction* '}'
 ```
 
@@ -155,15 +156,30 @@ Function ::= 'extern'? TypeSpecifier ID '(' ParameterList ')' ';'
 The `extern` keyword marks a declaration as a *black box*.
 Its invocation and behavior is implementation-specific.
 
+## Always blocks
+
+The `always` section defines an arbitrary number of *always blocks* in the following format.
+```
+AlwaysBlock ::= ID Attribute* '{' Statement* '}'
+```
+
+After the block name, optional [attributes](https://github.com/Minres/CoreDSL/wiki/Attributes) may be present.
+The body of the always block expresses its (arbitrarily complex) behavior, written in the C-inspired language defined in the remainder of this specification document.
+The behavior will be executed *repeatedly* at the same rate as instructions are fetched, and *in parallel* with regular instructions and other always blocks.
+
+If conflicting updates to architectural state elements occur in any instant of time, the update with the highest *priority* is performed.
+Updates originating from always blocks are prioritized by the order in the CoreDSL source code (extended naturally over the `extends`- and `provides`-inheritance), i.e. later assignments override earlier ones.
+Updates inside the behavior part of regular instructions take precedence over all always blocks.
+
 ## Instructions
 
-The `instructions` sections contains an arbitrary number of *instruction definitions* in the following format below.
+The `instructions` section contains an arbitrary number of *instruction definitions* in the following format below.
 ```
-Instruction   ::= ID Attribute* '{'
-                    'encoding' ':' EncodingSpec ';'
-                    ('assembly' ':' STRING ';')?
-                    'behavior' ':' Statement
-                  '}'
+Instruction ::= ID Attribute* '{'
+                  'encoding' ':' EncodingSpec ';'
+                  ('assembly' ':' STRING ';')?
+                  'behavior' ':' Statement
+                '}'
 ```
 After the instruction name, optional [attributes](https://github.com/Minres/CoreDSL/wiki/Attributes) may be present.
 Adding attributes to the `instructions` section is equivalent to attaching them to all enclosed instructions.

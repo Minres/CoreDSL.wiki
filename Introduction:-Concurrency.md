@@ -1,30 +1,60 @@
-***Note:** This section is outdated and will be rewritten soon*
+A key requirement in the design of CoreDSL 2 is the ability to describe behavior outside of the main execution pipeline. We initially focus on supporting the two most promising use-cases for such ISAXes:
 
-We envision CoreDSL 2 to be suitable for the modelling of ISAX that imply the presence of complex functional units executing *independently* of the core's main pipeline.
-The code below presents an implementation of a zero-overhead loop mechanism using the [`spawn`](https://github.com/Minres/CoreDSL/wiki/Statements#spawn-keyword) keyword.
-The spawned region represents logic to periodically check and reset the program counter, and will continue to execute even after the `setup_ZOL` instruction is completed.
+1) Long-running instructions, such as computing trigonometric functions using the CORDIC algorithm.
+2) Functional units in the background, such as a zero-overhead loop controller, which continuously watch and react to architectural state changes.
 
-```
-InstructionSet ZeroOverheadLoop extends RISCVBase {
-  architectural_state { unsigned<XLEN> count, start_PC, end_PC; }
+CoreDSL 2 introduces two separate constructs* to support these use-cases:
+- Long-running instructions may contain a *spawn block* (marked with the `spawn` keyword), whose execution is decoupled from the main pipeline, meaning other instructions can be issued and committed independently of the spawn block.
+- Functional units in the background are described as *always blocks* (inside the `always` section). These blocks contain behavior that is executed repeatedly, at the same rate as instructions are fetched.
+
+> *)
+We settled on these constructs after unsuccessfully considering concepts based on cooperative multitasking and guarded atomic actions to cover both use-cases at once.
+
+## Examples
+
+### Long-running instruction
+
+```verilog
+InstructionSet TRIG extends RV32I {
   instructions {
-    setup_ZOL {
-      encoding: offset[6:0] :: rs2[4:0] :: rs1[4:0] :: 3'b010 :: rd[4:0] :: 7'b0010111;
+    SIN {
+      encoding: ... :: rs1[4:0] :: ... :: rd[4:0] :: ...;
       behavior: {
-        // set configuration registers
-        count    = X[rs1];
-        start_PC = (unsigned<XLEN>) PC + 4;
-        end_PC   = (unsigned<XLEN>) (start_PC + (signed) offset);
-
-        spawn { // this region will execute independently of setup_ZOL
-          for (; count > 0; --count) {
-            while (PC != end_PC) /* do nothing */ ;
-            PC = start_PC; // jump to loop start
+        unsigned<32> x = X[rs1];
+        spawn {
+          unsigned<32> sine; /* ... other decls ... */
+          for (short k = 0; k < 16; ++k) {
+            // CORDIC magic
           }
-        }
-        // execution of setup_ZOL ends
-      }
-    }
+          X[rd] = sine;
+} } } } }
+```
+
+### Functional unit in the background
+
+```verilog
+// Following RI5CY/pulp extensions
+InstructionSet ZOL extends RV32I {
+  architectural_state {
+    unsigned<32> &lpstart_0 = CSR[0x7C0];
+    unsigned<32> &lpend_0   = CSR[0x7C1];
+    unsigned<32> &lpcount_0 = CSR[0x7C2];
   }
+  
+  always {
+    zol_0 {
+      if (PC == lpend_0 && lpcount_0 != 0) {
+        PC = lpstart_0;
+        lpcount_0 -= 1;
+  } } }
+  
+  instructions {
+    setup_zol_0 {
+      encoding: uimm[11:0] :: rs1[4:0] :: ...;
+      behavior: {
+        lpstart_0 = (unsigned<32>) (PC + 4)
+        lpend_0   = (unsigned<32>) (PC + ((unsigned<13>) uimm << 1);
+        lpcount_0 = X[rs1];
+  } } }
 }
 ```
