@@ -55,6 +55,5 @@ InstructionSet ZOL extends RV32I {
         lpstart_0 = (unsigned<32>) (PC + 4)
         lpend_0   = (unsigned<32>) (PC + ((unsigned<13>) uimm << 1);
         lpcount_0 = X[rs1];
-  } } }
-}
+} } } }
 ```
