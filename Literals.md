@@ -34,8 +34,10 @@ The literal `<value>` must be representable in the specified `<size>` bits.
 | `16'hFFFF` | `unsigned<16>` | 2^16 - 1 |
 | `5'd42` | Error! |  |
 
-Note that we do not exploit the asymmetry of the two's complement representation here.
+**NB 1:** We do not exploit the asymmetry of the two's complement representation here.
 Technically, `-1` could be represented as a `signed<1>` type (i.e., just the sign bit), but as it is parsed as `UnaryMinus(IntLiteral(1))`, the type rules mandate that `-1` has the static type `signed<2>`.
+
+**NB 2:** Similarly, we decided against representing `0` with the `unsigned<0>` type. The expected gains are small, and zero-bit types always require special handling somewhere in the compilation pipeline (e.g. LLVM/MLIR do not support them) -- hence, avoiding them at the language level ensures consistency across CoreDSL implementations.
 
 ## Character/string literals
 
