@@ -109,59 +109,54 @@ unsigned<w1> u1; unsigned<w2> u2;
 ```
 
 ### Unary operations
-| Expression | Conditions | Result type |
-| :--------- | :--------- | :---------- |
-| `-u1` | | `signed<wr>`, *wr* = w1 + 1 |
-| `-s1` | | `signed<wr>`, *wr* = w1 + 1 |
-| `~u1` | | `unsigned<wr>`, *wr* = w1 |
-| `~s1` | | `signed<wr>`, *wr* = w1 |
-| `!u1` | | `unsigned<1>` |
-| `!s1` | | `unsigned<1>` |
+| Expression | Result type |
+| :--------- | :---------- |
+| `-u1`      | `signed<wr>`, *wr* = w1 + 1 |
+| `-s1`      | `signed<wr>`, *wr* = w1 + 1 |
+| `~u1`      | `unsigned<wr>`, *wr* = w1 |
+| `~s1`      | `signed<wr>`, *wr* = w1 |
+| `!u1`      | `unsigned<1>` |
+| `!s1`      | `unsigned<1>` |
 
 ### Addition
-| Expression | Conditions | Result type |
-| :--------- | :--------- | :---------- |
-| `u1 + u2` | | `unsigned<wr>`, *wr* = max(*w1* + 1, *w2* + 1) |
-| `s1 + s2` | | `signed<wr>`, *wr* = max(*w1* + 1, *w2* + 1) |
-| `s1 + u2` | *w1* > *w2*| `signed<wr>`, *wr* = *w1* + 1 |
-|           | *w1* ≤ *w2*| `signed<wr>`, *wr* = *w2* + 2 |
-| `u1 + s2` | *w1* ≥ *w2*| `signed<wr>`, *wr* = *w1* + 2 |
-|           | *w1* < *w2*| `signed<wr>`, *wr* = *w2* + 1 |
+| Expression | Result type |
+| :--------- | :---------- |
+| `u1 + u2`  | `unsigned<wr>`, *wr* = max(*w1*, *w2*) + 1 |
+| `s1 + s2`  | `signed<wr>`, *wr* = max(*w1*, *w2*) + 1 |
+| `s1 + u2`  | `signed<wr>`, *wr* = max(*w1*, *w2* + 1) + 1 |
+| `u1 + s2`  | `signed<wr>`, *wr* = max(*w1* + 1, *w2*) + 1 |
 
 ### Subtraction
-| Expression | Conditions | Result type |
-| :--------- | :--------- | :---------- |
-| `u1 - u2` | | `signed<wr>`, *wr* = max(*w1* + 1, *w2* + 1) |
-| `s1 - s2` | | `signed<wr>`, *wr* = max(*w1* + 1, *w2* + 1) |
-| `s1 - u2` | *w1* > *w2*| `signed<wr>`, *wr* = *w1* + 1 |
-|           | *w1* ≤ *w2*| `signed<wr>`, *wr* = *w2* + 2 |
-| `u1 - s2` | *w1* ≥ *w2*| `signed<wr>`, *wr* = *w1* + 2 |
-|           | *w1* < *w2*| `signed<wr>`, *wr* = *w2* + 1 |
+| Expression | Result type |
+| :--------- | :---------- |
+| `u1 - u2`  | `signed<wr>`, *wr* = max(*w1* + 1, *w2* + 1) |
+| `s1 - s2`  | `signed<wr>`, *wr* = max(*w1* + 1, *w2* + 1) |
+| `s1 - u2`  | `signed<wr>`, max(*w1*, *w2* + 1) + 1 |
+| `u1 - s2`  | `signed<wr>`, max(*w1* + 1, *w2*) + 1 |
 
 ### Multiplication
-| Expression | Conditions | Result type |
-| :--------- | :--------- | :---------- |
-| `u1 * u2` | | `unsigned<wr>`, *wr* = *w1* + *w2* |
-| `s1 * s2` | | `signed<wr>`, *wr* = *w1* + *w2* |
-| `s1 * u2` | | `signed<wr>`, *wr* = *w1* + *w2* |
-| `u1 * s2` | | `signed<wr>`, *wr* = *w1* + *w2* |
+| Expression | Result type |
+| :--------- | :---------- |
+| `u1 * u2`  | `unsigned<wr>`, *wr* = *w1* + *w2* |
+| `s1 * s2`  | `signed<wr>`, *wr* = *w1* + *w2* |
+| `s1 * u2`  | `signed<wr>`, *wr* = *w1* + *w2* |
+| `u1 * s2`  | `signed<wr>`, *wr* = *w1* + *w2* |
 
 ### Division
-| Expression | Conditions | Result type |
-| :--------- | :--------- | :---------- |
-| `u1 / u2` | | `unsigned<wr>`, *wr* = *w1* |
-| `s1 / s2` | | `signed<wr>`, *wr* = *w1* + 1 |
-| `s1 / u2` | | `signed<wr>`, *wr* = *w1* |
-| `u1 / s2` | | `signed<wr>`, *wr* = *w1* + 1 |
+| Expression | Result type |
+| :--------- | :---------- |
+| `u1 / u2`  | `unsigned<wr>`, *wr* = *w1* |
+| `s1 / s2`  | `signed<wr>`, *wr* = *w1* + 1 |
+| `s1 / u2`  | `signed<wr>`, *wr* = *w1* |
+| `u1 / s2`  | `signed<wr>`, *wr* = *w1* + 1 |
 
 ### Modulus/Remainder
-| Expression | Conditions | Result type |
-| :--------- | :--------- | :---------- |
-| `u1 % u2` | | `unsigned<wr>`, *wr* = min(*w1*, *w2*) |
-| `s1 % s2` | | `signed<wr>`, *wr* = min(*w1*, *w2*) |
-| `s1 % u2` | | `signed<wr>`, *wr* = min(*w1*, *w2* + 1) |
-| `u1 % s2` | *w2* > 1 | `unsigned<wr>`, *wr* = min(*w1*, *w2* - 1) |
-| `u1 % s2` | *w2* = 1 | `unsigned<1>`|
+| Expression | Result type |
+| :--------- | :---------- |
+| `u1 % u2`  | `unsigned<wr>`, *wr* = min(*w1*, *w2*) |
+| `s1 % s2`  | `signed<wr>`, *wr* = min(*w1*, *w2*) |
+| `s1 % u2`  | `signed<wr>`, *wr* = min(*w1*, *w2* + 1) |
+| `u1 % s2`  | `unsigned<wr>`, *wr* = min(*w1*, max(1, *w2* - 1)) |
 
 The `%` operator is defined (as in C) to satisfy the following formula:
 ```
@@ -173,23 +168,23 @@ As a `signed<1>` divisor can only be -1 or 0, the only non-error outcome in the 
 
 ### Bitwise AND, OR, XOR
 Let `X` be either `&`, `|` or `^`.
-| Expression | Conditions | Result type |
-| :--------- | :--------- | :---------- |
-| `u1 X u2` | | `unsigned<wr>`, *wr* = max(*w1*, *w2*) |
-| `s1 X s2` | | `signed<wr>`, *wr* = max(*w1*, *w2*) |
-| `s1 X u2` | | `signed<wr>`, *wr* = max(*w1*, *w2*) |
-| `u1 X s2` | | `signed<wr>`, *wr* = max(*w1*, *w2*) |
+| Expression | Result type |
+| :--------- | :---------- |
+| `u1 X u2`  | `unsigned<wr>`, *wr* = max(*w1*, *w2*) |
+| `s1 X s2`  | `signed<wr>`, *wr* = max(*w1*, *w2*) |
+| `s1 X u2`  | `signed<wr>`, *wr* = max(*w1*, *w2*) |
+| `u1 X s2`  | `signed<wr>`, *wr* = max(*w1*, *w2*) |
 
 Note that differently-sized operands are allowed and subject to the usual casting rules, mostly for consistency with the other arithmetic operations.
 
 ### Shift operations
 Let `X` be either `<<` or `>>`.
-| Expression | Conditions | Result type |
-| :--------- | :--------- | :---------- |
-| `u1 X u2` | | `unsigned<wr>`, *wr* = *w1* |
-| `s1 X s2` | | `signed<wr>`, *wr* = *w1* |
-| `s1 X u2` | | `signed<wr>`, *wr* = *w1* |
-| `u1 X s2` | | `unsigned<wr>`, *wr* = *w1* |
+| Expression | Result type |
+| :--------- | :---------- |
+| `u1 X u2`  | `unsigned<wr>`, *wr* = *w1* |
+| `s1 X s2`  | `signed<wr>`, *wr* = *w1* |
+| `s1 X u2`  | `signed<wr>`, *wr* = *w1* |
+| `u1 X s2`  | `unsigned<wr>`, *wr* = *w1* |
 
 Right shifts (`>>`) are arithmetic right shifts if the left operand is signed, and logical right shifts otherwise.
 The shift amount is not wrapped/truncated — if it exceeds the bit-size of the left operand, all of the left operand's bits are shifted "out of" the result value.
