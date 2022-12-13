@@ -7,6 +7,42 @@ CoreDSL 2 supports the following standard C constructs:
 
 Function recursion and irreducible control flow are prohibited.
 
+## Assignments
+
+In `always` blocks and in the `behavior` specification of instructions, the constructs listed below (and compositions thereof) yield valid *lvalues* for assignments. In any case, the target must be writable (i.e. not marked `const`), and the types must be compatible with the [casting rules](https://github.com/Minres/CoreDSL/wiki/Types#casting). Lvalue ranges follow the same rules as the [range operator](https://github.com/Minres/CoreDSL/wiki/Expressions#range-operator).
+
+Declarations for the code examples:
+```verilog
+unsigned<13> val;
+unsigned<24> arr[16];
+struct { unsigned<5> a, unsigned<7> b; } rec;
+```
+
+### Access to a scalar entity
+```verilog
+val = 42;
+```
+### Single bit access to a scalar entity
+```verilog
+val[11] = 1;
+```
+### Single element access to an array-typed entity
+```verilog
+arr[5] = 17;
+```
+### Member access to a struct-typed entity
+```verilog
+rec.b = 33;
+```
+### Bit-range access to a scalar entity
+```verilog
+val[3:1] = 3'b101;
+```
+### Element-range access to an array-typed entity
+```verilog
+arr[3:0] = arr[12:15];
+```
+
 ## Spawn blocks
 
 The `spawn` keyword marks a statement (commonly, a compound statement) for decoupled execution.
