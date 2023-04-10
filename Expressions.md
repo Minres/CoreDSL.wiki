@@ -280,7 +280,7 @@ The canonical example for using `__encoding_size` is modelling the implicit PC i
 always {
   implicit_pc {
     // to be overriden by branch instructions and other always-blocks
-    PC += __encoding_size;
+    PC += __encoding_size >> 3;
   }
 }
 ```
