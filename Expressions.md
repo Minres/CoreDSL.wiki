@@ -266,3 +266,21 @@ bitsizeof(struct {unsigned<1> b; signed<2> c; }) // =  3
 ```
 
 `offsetof` and `bitoffsetof` are reserved for future use.
+
+### __encoding_size (DRAFT)
+
+In an instruction's behavior, `__encoding_size` is a compile-time constant denoting the number of bits in the instruction's `encoding:` specification, using the unsigned type with the minimal width required to represent the value.
+
+In an always-block, `__encoding_size` represents the width of the last instruction word that was fetched prior to the execution of the always block.
+The intrinsic's return type is `unsigned<16>`.
+
+The canonical example for using `__encoding_size` is modelling the implicit PC increment for a RISC-V core with support for compressed instructions:
+
+```
+always {
+  implicit_pc {
+    // to be overriden by branch instructions and other always-blocks
+    PC += __encoding_size;
+  }
+}
+```
