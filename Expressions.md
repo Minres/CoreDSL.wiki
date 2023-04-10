@@ -253,16 +253,18 @@ Core B provides BASE, MY_EXT {
 }
 ```
 
-### sizeof, bitsizeof
+### bitsizeof, sizeof
 
 `bitsizeof(T)` returns the minimum number of bits to store a value of type `T`, i.e. without considering padding or alignment.
-`sizeof(T)` is defined as `⌈bitsizeof(T)/8⌉)`.
-Both operators return compile-time constants, using the unsigned type with the minimal width required to represent the value.
+For an expression `E` that evaluates to a value of type `T'`, `bitsizeof(E)` is defined as `bitsizeof(T')`.
+For a type or expression `X`, `sizeof(X)` is defined as  `(bitsizeof(X) + 7) / 8`.
+Both intrinsics return compile-time constants, using the unsigned type with the minimal width required to represent the value.
 
 ```
-bitsizeof(signed<42>)                            // = 42
-sizeof(signed<42>)                               // =  5
+bitsizeof(signed<17>)                            // = 17
 bitsizeof(struct {unsigned<1> b; signed<2> c; }) // =  3
+bitsizeof(3 + 4 + 5)                             // =  5
+sizeof(unsigned<42>)                             // =  6
 ```
 
 `offsetof` and `bitoffsetof` are reserved for future use.
