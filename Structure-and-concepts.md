@@ -192,7 +192,9 @@ EncodingField ::= (ID '[' IntegerConstant ':' IntegerConstant ']') | IntegerCons
 We distinguish named fields and patterns.
 Named fields comprise an identifier and a bit range, and can be thought of as parameters to the instruction.
 Patterns are integer constants intended to be matched in an instruction decode stage (or similar).
-Named fields can occur multiple times in the encoding (with different bit ranges), to denote that the value is encoded using non-consecutive bits in the instruction word.
+Named fields can occur multiple times in the encoding (with different, *non-overlapping* bit ranges), to denote that the value is encoded using non-consecutive bits in the instruction word.
+The [type](https://github.com/Minres/CoreDSL/wiki/Types) of a named field is `unsigned<k>` with `k` being 1 greater than the highest bit number mentioned in any of the corresponding ranges.
+Bits that are not explicitly covered by a range are set to zero.
 
 **Example**
 ```
