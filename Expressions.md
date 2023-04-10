@@ -252,3 +252,17 @@ Core B provides BASE, MY_EXT {
   architectural_state { XLEN = 64; } // Can't use MY_EXT here.
 }
 ```
+
+### sizeof, bitsizeof
+
+`bitsizeof(T)` returns the minimum number of bits to store a value of type `T`, i.e. without considering padding or alignment.
+`sizeof(T)` is defined as `⌈bitsizeof(T)/8⌉)`.
+Both operators return compile-time constants, using the unsigned type with the minimal width required to represent the value.
+
+```
+bitsizeof(signed<42>)                            // = 42
+sizeof(signed<42>)                               // =  5
+bitsizeof(struct {unsigned<1> b; signed<2> c; }) // =  3
+```
+
+`offsetof` and `bitoffsetof` are reserved for future use.
