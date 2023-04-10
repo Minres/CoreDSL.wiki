@@ -215,3 +215,40 @@ x += 11'd1; // Error! Cannot assign a 11-bit value to `x` even without consideri
 ### Post/Pre Increment/Decrement
 These operators yield the same type as the variable they are applied to.
 Implicit truncation may occur.
+
+## Intrinsics
+
+The following built-in declarations provide auxiliary functions that do not warrant a dedicated syntax.
+
+### __static_assert
+
+`__static_assert(expr)` throws an error if `expr` cannot be evaluated to a non-zero integer value at compile time.
+This intrinsic can only be used inside an `architectural_state` section.
+The canonical use-cases is to allow ISA extensions to impose constraints on the elaborated values of parameters declared further up in the hierarchy, e.g.:
+
+```
+InstructionSet BASE {
+  architectural_state {
+    unsigned int XLEN;
+    ...
+  }
+  ...
+}
+
+InstructionSet MY_EXT extends BASE {
+  architectural_state {
+    // this extension can only be added to 32-bit cores
+    __static_assert(XLEN == 32); 
+    ...
+  }
+  ...
+}
+
+Core A provides BASE, MY_EXT {
+  architectural_state { XLEN = 32; } // OK!
+}
+
+Core B provides BASE, MY_EXT {
+  architectural_state { XLEN = 64; } // Can't use MY_EXT here.
+}
+```
