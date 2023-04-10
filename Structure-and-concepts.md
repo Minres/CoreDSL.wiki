@@ -123,7 +123,7 @@ The initialization is mandatory, and the initial value must reference one of the
 4) a single bit in a scalar value (cases 1 & 2)
 5) a range of bits in a scalar value (cases 1 & 2)
 
-Aliases to external entities may use the `const` and `volatile` keywords as described above. The base entity's specifiers are not inherited, meaning that the respective keywords must be repeated in the alias declaration to maintain the same semantics as the base entity. 
+Aliases to external entities may use the `const` and `volatile` keywords as described above. The base entity's specifiers are not inherited, meaning that the respective keywords must be repeated in the alias declaration to maintain the same semantics as the base entity. Aliases to `const` entities must be declared `const` as well.
 ```
 ArchStateItem ::= 'const'? 'volatile'? TypeSpecifier '&' ID ('[' ConstantExpression ']')?
                   '=' ConstantExpression Attribute* ';'
