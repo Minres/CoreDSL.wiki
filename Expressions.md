@@ -111,12 +111,12 @@ unsigned<w1> u1; unsigned<w2> u2;
 ### Unary operations
 | Expression | Result type |
 | :--------- | :---------- |
-| `-u1`      | `signed<wr>`, *wr* = w1 - 1 |
-| `-s1`      | `signed<wr>`, *wr* = w1 - 1 |
+| `-u1`      | `signed<wr>`, *wr* = w1 + 1 |
+| `-s1`      | `signed<wr>`, *wr* = w1 + 1 |
 | `~u1`      | `unsigned<wr>`, *wr* = w1 |
 | `~s1`      | `signed<wr>`, *wr* = w1 |
-| `!u1`      | `unsigned<1>` |
-| `!s1`      | `unsigned<1>` |
+| `!u1`      | `unsigned<1>`, *wr* = w1 |
+| `!s1`      | `unsigned<1>`, *wr* = w1 |
 
 ### Addition
 | Expression | Result type |
