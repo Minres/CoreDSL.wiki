@@ -98,7 +98,7 @@ X[0] = 0;
 
 ### Address spaces
 
-An `extern` declaration represents an external entity, such as an I/O *port* (variable declaration) or *address space* (array declaration) of the given type.
+An `extern` declaration represents an external entity, such as an I/O *port* (variable declaration) or *address space* (array declaration) of the given type. Address space declarations must provide exactly one dimension specifier, so multi-dimensional address spaces are not allowed.
 The optional keyword `const` expresses that the entity is read-only (w.r.t to the instruction behavior). The presence of `volatile` denotes that the value of the entity may change outside of the core definition.
 ```
 ArchStateItem ::= 'extern' 'const'? 'volatile'? TypeSpecifier
