@@ -25,7 +25,7 @@ A core description contains an arbitrary number of *instruction sets* and/or *co
 Both entities are structured into *sections*, describing *architectural state*, internal and external *functions*, *always blocks*, and *instructions*.
 Additional sections may be added in the future versions of the language.
 ```
-InstructionSet  ::= 'InstructionSet' ID ('extends' ID)? '{' Sections '}'
+InstructionSet  ::= 'InstructionSet' ID (('extends' ID)? '{' Sections '}') | ('combines' ID (',' ID)* ';')
 CoreDefinition  ::= 'Core' ID ('provides' ID (',' ID)*)? '{' Sections '}'
 Sections        ::= @(ArchState? Functions? AlwaysBlocks? Instructions?)
 ArchState       ::= 'architectural_state' '{' ArchStateItem* '}'
@@ -165,7 +165,7 @@ The body of the always block expresses its (arbitrarily complex) behavior, writt
 The behavior will be executed *repeatedly* at the same rate as instructions are fetched, and *in parallel* with regular instructions and other always blocks.
 
 If conflicting updates to architectural state elements occur in any instant of time, the update with the highest *priority* is performed.
-Updates originating from always blocks are prioritized by the order in the CoreDSL source code (extended naturally over the `extends`- and `provides`-inheritance), i.e. later assignments override earlier ones.
+Updates originating from always blocks are prioritized by the order in the CoreDSL source code (extended naturally over the `extends`-, `combines`-, and `provides`-inheritance), i.e. later assignments override earlier ones.
 Updates inside the behavior part of regular instructions take precedence over all always blocks.
 
 ## Instructions
